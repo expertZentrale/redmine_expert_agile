@@ -1,0 +1,17 @@
+h3. redmine_expert_agile 0.14.0 — 2026-11-30
+
+Epics reach the issue form, and the user interface speaks Polish.
+
+h4. Added
+
+* *Epic picker on the issue form.* In projects with the Agile board or the backlog planner and an epic tracker, the issue form shows an _Epic_ picker right under _Parent task_: the open epics of the project and its subprojects with their colour and progress, searchable by title or number, and _No epic_. Picking one fills in _Parent task_, so saving, permissions (_Manage subtasks_) and the history stay Redmine's. A subtask of a story shows its epic without a choice, since it belongs to the epic through the story; an epic gets no picker.
+* *Add an issue under an epic from its page.* Beside an epic's progress, _Add Story_ (named after the tracker) opens the issue form with the epic as parent task and the project's first tracker that is no epic tracker and that you may add issues with, and comes back to the epic afterwards. Redmine's own _Add_ under _Subtasks_ starts with the epic's tracker. Shown to users who may add issues and manage subtasks.
+* *Polish.* The user interface now also ships in Polish, using the terms of Redmine core's Polish translation. Redmine shows each user the language of their account; other languages fall back to English.
+
+h4. Changed
+
+* *An epic's progress on its page* now also shows in projects that plan with the backlog planner only, like the epic picker; it used to need the Agile board module.
+
+h4. Upgrade notes
+
+No migrations, no new settings and no new permissions. Replace the plugin directory and restart.
