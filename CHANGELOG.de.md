@@ -13,6 +13,7 @@ Release-Workflow die Release-Notes. Diese Datei ist die deutsche Spiegelung.
 
 ### Hinzugefuegt
 
+- **Polnische Übersetzung** (`config/locales/pl.yml`), mit den Begriffen der polnischen Redmine-Übersetzung.
 - **Epic-Auswahl im Ticketformular.** In Projekten mit Agile-Board oder Backlog-Planer und einem
   Epic-Tracker zeigt das Ticketformular direkt unter *Uebergeordnetes Ticket* eine *Epic*-Auswahl:
   die offenen Epics des Projekts und seiner Unterprojekte mit Farbe und Fortschritt, durchsuchbar

@@ -53,7 +53,7 @@ Redmine checkout — no Gemfile or `rake` at the repo root. Redmine comes from a
 11b. **Comments explain our design on its own terms** — never describe, quote or judge how
     RedmineUP (or any other plugin) implements a feature; notes on running alongside it (aliased
     methods, name collisions, routes) are fine. Never copy its code.
-12. **Code comments in English; i18n in seven languages** (`en`, `de`, `es`, `fr`, `it`, `pt`,
+12. **Code comments in English; i18n in eight languages** (`en`, `de`, `es`, `fr`, `it`, `pl`, `pt`,
     `pt-BR`; every key in every file, same order as `en.yml`, enforced by
     `test/unit/locale_files_test.rb`); UI German. `CHANGELOG.md`/`README.md` are authoritative, `.de.md` are mirrors kept in sync.
 

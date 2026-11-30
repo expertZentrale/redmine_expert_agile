@@ -26,7 +26,7 @@ A few deliberate choices, because they affect correctness rather than taste:
 
 h3. Languages
 
-* User interface: English, German, Spanish, French, Italian and Portuguese (Portugal and Brazil); other languages fall back to English.
+* User interface: English, German, Spanish, French, Italian, Polish and Portuguese (Portugal and Brazil); other languages fall back to English.
 * Documentation: English and German.
 
 h3. Requirements
