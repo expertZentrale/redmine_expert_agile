@@ -331,8 +331,8 @@ Die REST-API hat keine eigene Oberflaeche — siehe [API.md](API.md).
 
 ## Sprachen
 
-Die Oberflaeche gibt es auf Englisch, Deutsch, Spanisch, Franzoesisch, Italienisch und Portugiesisch
-(`en`, `de`, `es`, `fr`, `it`, `pt`, `pt-BR`). Redmine zeigt jedem Benutzer die Sprache aus seinem
+Die Oberflaeche gibt es auf Englisch, Deutsch, Spanisch, Franzoesisch, Italienisch, Polnisch und Portugiesisch
+(`en`, `de`, `es`, `fr`, `it`, `pl`, `pt`, `pt-BR`). Redmine zeigt jedem Benutzer die Sprache aus seinem
 Konto oder die Standardsprache unter *Administration » Konfiguration » Anzeige*; fuer jede andere
 Sprache faellt es auf Englisch zurueck. Diese Dokumentation gibt es auf Englisch und Deutsch.
 

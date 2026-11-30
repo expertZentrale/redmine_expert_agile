@@ -13,6 +13,7 @@ notes from the section matching the pushed tag.
 
 ### Added
 
+- **Polish translation** (`config/locales/pl.yml`), using the terms of Redmine core's Polish locale.
 - **Epic picker on the issue form.** In projects with the Agile board or the backlog planner and
   an epic tracker, the issue form shows an *Epic* picker right under *Parent task*: the open epics
   of the project and its subprojects with their colour and progress, searchable by title or

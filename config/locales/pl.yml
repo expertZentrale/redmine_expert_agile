@@ -1,0 +1,268 @@
+# Polish locale for redmine_expert_agile.
+#
+# Keep this file line-for-line in sync with every other locale file (de, es,
+# fr, it, pt, pt-BR) — same keys, same order.
+# Note: "expert" is the company name and stays lowercase in every user-facing
+# value, including at the start of a label.
+pl:
+  # --- Project modules ------------------------------------------------
+  project_module_expert_agile: expert Agile
+  project_module_expert_agile_backlog: expert Agile Backlog
+
+  # --- Permissions ----------------------------------------------------
+  permission_view_expert_agile_board: Przeglądanie tablicy agile
+  permission_edit_expert_agile_board: Edycja tablicy agile
+  permission_add_expert_agile_queries: Zapisywanie tablic agile
+  permission_manage_public_expert_agile_queries: Zarządzanie publicznymi tablicami agile
+  permission_view_expert_agile_charts: Przeglądanie wykresów agile
+  permission_manage_expert_agile_sprints: Zarządzanie sprintami
+  permission_view_expert_agile_backlog: Przeglądanie backlogu
+  permission_manage_expert_agile_backlog: Zarządzanie backlogiem
+
+  # --- General labels -------------------------------------------------
+  label_expert_agile: expert Agile
+  label_expert_agile_board: Tablica agile
+  label_expert_agile_board_new: Nowa tablica
+  label_expert_agile_board_plural: Tablice
+  label_expert_agile_backlog: Backlog
+  label_expert_agile_backlog_new: Nowy backlog
+  label_expert_agile_backlog_plural: Backlogi
+  label_expert_agile_charts: Wykresy agile
+  label_expert_agile_chart_new: Nowy wykres
+
+  # --- Settings: sections ---------------------------------------------
+  label_expert_agile_settings_board: Tablica
+  label_expert_agile_settings_colors: Kolory
+  label_expert_agile_settings_estimates: Szacowanie
+  label_expert_agile_settings_sprints: Sprinty
+  label_expert_agile_settings_epics: Epiki
+  label_expert_agile_settings_charts: Wykresy
+
+  # --- Settings: board ------------------------------------------------
+  label_expert_agile_default_card_columns: Domyślne pola karty
+  text_expert_agile_default_card_columns: Nazwy pól oddzielone przecinkami, pokazywane na nowych tablicach, np. tracker,assigned_to
+  label_expert_agile_issues_per_column: Zagadnień na kolumnę
+  label_expert_agile_board_items_limit: Limit elementów na tablicy
+  text_expert_agile_board_items_limit: Maksymalna liczba zagadnień wczytywanych przy jednym wyświetleniu tablicy
+  label_expert_agile_allow_create_card: Pozwól tworzyć zagadnienia na tablicy
+  label_expert_agile_auto_assign_on_move: Przypisz do mnie przy przesuwaniu karty
+  text_expert_agile_auto_assign_on_move: Dotyczy tylko nieprzypisanych zagadnień, których status faktycznie się zmienia
+  label_expert_agile_minimize_closed: Zwiń zamknięte kolumny
+  label_expert_agile_planner_default_layout: Domyślny układ planera
+  text_expert_agile_planner_default_layout: Jak planer backlogu pokazuje swoje pasy, jeśli zapisany planer lub użytkownik nie wybrał inaczej
+
+  # --- Settings: colors -----------------------------------------------
+  label_expert_agile_color_base: Koloruj karty według
+  label_expert_agile_color_base_none: Bez koloru
+  label_expert_agile_color_base_tracker: Typ zagadnienia
+  label_expert_agile_color_base_priority: Priorytet
+  label_expert_agile_color_base_status: Status
+  label_expert_agile_color_base_assignee: Przypisany do
+  label_expert_agile_color_base_project: Projekt
+  label_expert_agile_color_base_spent_time: Przepracowany czas
+  label_expert_agile_status_colors: Koloruj nagłówki kolumn według statusu
+
+  # --- Settings: estimates --------------------------------------------
+  label_expert_agile_estimate_units: Jednostka szacowania
+  label_expert_agile_estimate_units_hours: Godziny
+  label_expert_agile_estimate_units_story_points: Story pointy
+  label_expert_agile_story_points_on: Włącz story pointy
+  label_expert_agile_trackers_for_sp: Typy zagadnień ze story pointami
+  text_expert_agile_trackers_for_sp: Nie zaznaczaj żadnego, aby włączyć story pointy dla wszystkich typów zagadnień
+  label_expert_agile_sp_values: Wartości story pointów
+  text_expert_agile_sp_values: Wartości oddzielone przecinkami, dostępne w polu wyboru story pointów
+  label_expert_agile_epic_trackers: Typy zagadnień będące epikami
+  text_expert_agile_epic_trackers: Zagadnienia tych typów są epikami; zagadnienie należy do najbliższego epika nad nim w drzewie podzagadnień. Nie zaznaczaj żadnego, aby wyłączyć epiki
+
+  # --- Settings: sprints ----------------------------------------------
+  label_expert_agile_sprints_on: Włącz sprinty
+  label_expert_agile_allow_overlapping_sprints: Pozwól na nakładające się sprinty
+
+  # --- Settings: charts -----------------------------------------------
+  label_expert_agile_default_chart: Domyślny wykres
+  label_expert_agile_exclude_weekends: Pomijaj weekendy w linii idealnej
+  label_expert_agile_hide_closed_issues_data: Ukryj zamknięte zagadnienia w danych wykresu
+  label_expert_agile_chart_future_data: Pokazuj przyszłe dane na wykresach
+  label_expert_agile_chart_items_limit: Limit elementów wykresu
+  text_expert_agile_chart_items_limit: Wykresy odtwarzające historię zagadnień nie zostaną narysowane powyżej tej liczby zagadnień
+  label_expert_agile_chart_cache_minutes: Czas przechowywania wykresów w pamięci podręcznej (minuty)
+  text_expert_agile_chart_cache_minutes: Wyliczone serie wykresów są tyle czasu przechowywane w pamięci podręcznej; 0 wyłącza pamięć podręczną
+
+  # --- Story points ---------------------------------------------------
+  field_story_points: Story pointy
+  label_expert_agile_story_points: Story pointy
+  label_expert_agile_total_story_points: Suma story pointów
+
+  # --- Sprints --------------------------------------------------------
+  field_sprint: Sprint
+  label_expert_agile_sprint: Sprint
+  label_expert_agile_sprint_plural: Sprinty
+  label_expert_agile_sprint_new: Nowy sprint
+  label_expert_agile_sprint_status_open: Otwarty
+  label_expert_agile_sprint_status_active: Aktywny
+  label_expert_agile_sprint_status_closed: Zamknięty
+  label_expert_agile_sprint_all_issues: Wszystkie zagadnienia
+  label_expert_agile_sprint_active_mode: Aktywny sprint (przełącza się automatycznie)
+  label_expert_agile_sprint_complete: "Zakończ sprint"
+  button_expert_agile_sprint_complete: "Zakończ sprint"
+  label_expert_agile_sprint_complete_target: "Przenieś otwarte zagadnienia do"
+  label_expert_agile_sprint_complete_next: "następnego sprintu, %{sprint}"
+  label_expert_agile_sprint_complete_backlog: "backlogu (bez sprintu)"
+  label_expert_agile_sprint_complete_new: "nowego sprintu"
+  label_expert_agile_sprint_complete_activate: "Ustaw sprint docelowy jako aktywny"
+  text_expert_agile_sprint_complete_activate: "Dzięki temu tablica śledząca aktywny sprint od razu go pokaże. Pomijane, gdy zagadnienia trafiają do backlogu."
+  text_expert_agile_sprint_complete_summary: "Wykonane zagadnienia: %{closed}, nadal otwarte: %{open} (story pointy: %{points})."
+  text_expert_agile_sprint_complete_refused: "Nic nie zmieniono. Tych zagadnień nie dało się przenieść:"
+  label_expert_agile_hidden_issues: "Zagadnienia, których nie widzisz"
+  notice_expert_agile_sprint_completed: "%{sprint} zamknięty; otwarte zagadnienia (%{count}) przeniesiono do: %{target}."
+  error_expert_agile_sprint_complete_target: "Wybierz otwarty sprint, do którego projekt może planować, backlog albo nowy sprint"
+  error_expert_agile_sprint_complete_issue_hidden: "niewidoczne dla ciebie"
+  error_expert_agile_sprint_already_closed: "Ten sprint jest już zamknięty"
+  error_expert_agile_sprint_complete_activate_foreign: "Tylko osoba, która może zarządzać sprintami w projekcie sprintu docelowego, może ustawić go jako aktywny"
+  error_expert_agile_sprint_complete_gone: "Ten sprint już nie istnieje"
+  label_expert_agile_sprint_unavailable: (sprint niedostępny)
+  label_expert_agile_sprint_sharing_none: Nieudostępniony
+  label_expert_agile_sprint_sharing_descendants: Z podprojektami
+  label_expert_agile_sprint_sharing_hierarchy: Z hierarchią projektów
+  label_expert_agile_sprint_sharing_tree: Z drzewem projektów
+  label_expert_agile_sprint_sharing_system: Ze wszystkimi projektami
+  error_expert_agile_sprint_dates_order: Data zakończenia nie może być wcześniejsza niż data rozpoczęcia
+  error_expert_agile_sprint_dates_overlap: Nakłada się na inny sprint w tym projekcie
+  error_expert_agile_sprint_has_open_issues: Nie można zamknąć, dopóki ma otwarte zagadnienia
+  error_expert_agile_sprint_used_by_other_projects: Nie można usunąć, dopóki są do niego zaplanowane zagadnienia z innych projektów
+
+  # --- Board ----------------------------------------------------------
+  label_expert_agile_wip_limit: Limit WIP
+  text_expert_agile_wip_limit_exceeded: Przekroczono limit WIP dla tej kolumny
+  error_expert_agile_status_transition_not_allowed: "Przepływ pracy nie pozwala zmienić statusu zagadnienia typu %{tracker} z %{from} na %{to}"
+  text_expert_agile_transitions_allowed: "Dostępne z %{from}: %{statuses}"
+  text_expert_agile_transitions_none: "Z %{from} nie możesz zmienić statusu"
+  label_expert_agile_edit_workflow: Edytuj przepływ pracy tego typu zagadnienia
+  error_expert_agile_move_failed: Nie udało się zapisać przeniesienia
+  error_expert_agile_move_not_permitted: Nie możesz przesuwać kart na tej tablicy
+  error_expert_agile_move_not_permitted_in_project: "Nie możesz przesuwać kart projektu %{project}. Sprawdź jego moduł agile i uprawnienia"
+  error_expert_agile_session_expired: Twoja sesja wygasła. Odśwież stronę i zaloguj się ponownie
+  error_expert_agile_move_target_gone: Ta karta lub tablica, na której ją przesunięto, już nie istnieje. Odśwież stronę
+  error_expert_agile_move_failed_unexpectedly: Przeniesienie nieoczekiwanie się nie powiodło. Szczegóły są w logu serwera
+  error_expert_agile_move_saved_but_not_shown: Przeniesienie zapisano, ale nie udało się odświeżyć tablicy. Odśwież stronę
+  error_expert_agile_change_failed: Nie udało się zapisać zmiany
+  error_expert_agile_change_not_permitted: Nie możesz wprowadzić tej zmiany
+  error_expert_agile_board_not_refreshed: Nie udało się odświeżyć tablicy. Odśwież stronę
+  error_expert_agile_issue_not_editable: Nie możesz edytować tego zagadnienia
+  error_expert_agile_version_not_editable: Nie możesz zmienić wersji docelowej tego zagadnienia
+  error_expert_agile_sprint_not_editable: Nie możesz zmienić sprintu tego zagadnienia
+  error_expert_agile_status_not_editable: Nie możesz zmienić statusu tego zagadnienia
+  error_expert_agile_status_not_kept: "Zmiana statusu na %{to} nie została zapisana: zagadnienie nadal ma status %{status}. Zablokowała to inna reguła lub wtyczka"
+  error_expert_agile_swimlane_not_writable: "Karty nie można przenieść do innego pasa pola %{field}"
+  error_expert_agile_swimlane_field_not_editable: "Nie możesz zmienić pola %{field} tego zagadnienia"
+  error_expert_agile_swimlane_not_kept: "Zmiana pola %{field} nie została zapisana. Inna reguła lub wtyczka zachowała starą wartość"
+  error_expert_agile_epic_lane_subtask: "Zagadnienie będące podzagadnieniem historyjki należy do epika przez tę historyjkę. Przenieś historyjkę"
+  error_expert_agile_epic_lane_epic: "Epika nie można upuścić do innego epika. Zmień jego zagadnienie nadrzędne w formularzu zagadnienia"
+  error_expert_agile_epic_lane_not_an_epic: "Pas, do którego upuszczono kartę, nie jest epikiem"
+  error_expert_agile_move_saved_lane_not_shown: Przeniesienie zapisano. Karta należy teraz do pasa, którego nie ma na tablicy. Odśwież stronę, aby ją zobaczyć
+  text_expert_agile_drop_allowed: Tę kartę można tu upuścić
+  text_expert_agile_drop_blocked: Przepływ pracy nie pozwala na umieszczenie tej karty tutaj
+  label_expert_agile_swimlane_none: Bez pasów
+  label_expert_agile_swimlane_none_value: (brak)
+  label_expert_agile_board_truncated: Pokazano tylko pierwsze %{count} zagadnień
+  label_expert_agile_card_fields: Pola karty
+  label_expert_agile_appearance: Wygląd
+  label_expert_agile_day_in_state: Czas w statusie
+  label_expert_agile_epic: Epik
+  label_expert_agile_epic_plural: Epiki
+  label_expert_agile_epic_progress: Postęp
+  label_expert_agile_epic_progress_issues: "Wykonane zagadnienia: %{closed}/%{total}"
+  label_expert_agile_epic_progress_points: "Wykonane story pointy: %{closed}/%{total}"
+  label_expert_agile_epic_new_issue: "Dodaj %{tracker}"
+  label_expert_agile_subtasks: Podzagadnienia
+  label_expert_agile_subtasks_done: "Wykonane podzagadnienia: %{closed}/%{total}"
+  label_expert_agile_story_arrow: "↳"
+  label_expert_agile_epics_show_closed: "Pokaż zamknięte epiki (%{count})"
+  label_expert_agile_epics_hide_closed: Ukryj zamknięte epiki
+  label_expert_agile_epic_views: Widoki epików
+  label_expert_agile_epic_view_tree: Epiki i historyjki
+  label_expert_agile_epic_collapse: Zwiń
+  label_expert_agile_epic_expand: Rozwiń
+  label_expert_agile_epics_collapse_all: Zwiń wszystkie epiki
+  label_expert_agile_epics_expand_all: Rozwiń wszystkie epiki
+  text_expert_agile_epic_empty: Nic jeszcze nie zaplanowano w tym epiku.
+  text_expert_agile_no_epics: Brak otwartych epików. Utwórz zagadnienie typu epik, aby w nim planować.
+  error_expert_agile_epic_not_editable: Nie możesz zmienić zagadnienia nadrzędnego tego zagadnienia
+  label_expert_agile_today: dziś
+  label_expert_agile_days_count: "%{count} d."
+  label_expert_agile_card_text_fields: Pola tekstowe
+  label_expert_agile_card_description_length: Długość fragmentu opisu
+  text_expert_agile_card_description_length: Liczba znaków opisu pokazywanych na karcie, gdy to pole jest włączone
+  label_expert_agile_swimlanes: Pasy
+  label_expert_agile_show_avatar: Pokaż awatar osoby przypisanej
+  label_expert_agile_hide_epics: Ukryj epiki na tablicy
+  label_expert_agile_planner_hide_epics: Ukryj epiki jako karty
+  label_expert_agile_columns_and_limits: Kolumny i limity WIP
+  label_expert_agile_wip_min: Min
+  label_expert_agile_wip_max: Maks
+  label_expert_agile_move_column_up: "Przesuń %{status} wyżej"
+  label_expert_agile_move_column_down: "Przesuń %{status} niżej"
+  label_expert_agile_reset_column_order: "Przywróć kolejność kolumn"
+  text_expert_agile_board_statuses_hint: Zaznacz statusy wyświetlane jako kolumny tablicy. Gdy nic nie jest zaznaczone, tablica pokazuje wszystkie otwarte statusy z przepływów pracy tego projektu.
+  error_expert_agile_board_not_saveable: Nie możesz zapisać tablicy z taką widocznością
+
+  # --- Backlog --------------------------------------------------------
+  error_expert_agile_container_not_available: Ten sprint lub ta wersja nie jest dostępna dla tego projektu
+  text_expert_agile_no_sprints: Brak sprintów. Utwórz sprint, aby zacząć planowanie.
+  text_expert_agile_no_versions: Ten projekt nie ma otwartych wersji, do których można planować.
+  text_expert_agile_drop_issues_here: Przeciągnij tu zagadnienia, aby je zaplanować
+  label_expert_agile_planner_layout_columns: Kolumny
+  label_expert_agile_planner_layout_list: Lista
+  label_expert_agile_lane_collapse: Zwiń
+  label_expert_agile_lane_expand: Rozwiń
+  label_expert_agile_epic_panel_all: Wszystkie zagadnienia
+  label_expert_agile_epic_panel_none: Bez epika
+  label_expert_agile_epic_picker_none: Bez epika
+  label_expert_agile_epic_picker_search: Szukaj epików
+  text_expert_agile_epic_picker_no_match: "Żaden otwarty epik nie pasuje."
+  text_expert_agile_epic_picker_via: "Przez #%{id}. Aby zmienić epik, zmień zadanie nadrzędne."
+  text_expert_agile_card_hidden_by_filter: Zapisano. Zagadnienie nie pasuje już do filtra i zostało ukryte.
+  error_expert_agile_epic_not_available: W tym planerze nie można planować w tym epiku
+  label_expert_agile_days_remaining: "pozostało %{count} d."
+
+  # --- Charts ---------------------------------------------------------
+  label_expert_agile_chart_burndown: Burndown
+  label_expert_agile_chart_burnup: Burnup
+  label_expert_agile_chart_velocity: Prędkość (velocity)
+  label_expert_agile_chart_cumulative_flow: Przepływ skumulowany
+  label_expert_agile_chart_cycle_time: Czas cyklu
+  label_expert_agile_chart_unit_issues: Zagadnienia
+  label_expert_agile_chart_unit_hours: Godziny
+  label_expert_agile_chart_unit_story_points: Story pointy
+  text_expert_agile_chart_too_many_items: Za dużo zagadnień, aby wyliczyć ten wykres; zawęź filtry
+  label_expert_agile_chart_remaining: Pozostało
+  label_expert_agile_chart_ideal: Idealnie
+  label_expert_agile_chart_completed: Wykonane
+  label_expert_agile_chart_scope: Zakres
+  label_expert_agile_chart_closed: Zamknięte
+  label_expert_agile_chart_days: Dni
+  label_expert_agile_chart_moving_average: Średnia krocząca
+  label_expert_agile_chart_interval: Interwał
+  label_expert_agile_chart_interval_day: Dzień
+  label_expert_agile_chart_interval_week: Tydzień
+  label_expert_agile_chart_interval_month: Miesiąc
+  label_expert_agile_chart_date_from: Od
+  label_expert_agile_chart_date_to: Do
+
+  # --- Colors ---------------------------------------------------------
+  label_expert_agile_colors: Kolory kart agile
+  label_expert_agile_manage_colors: Zarządzaj kolorami kart
+  text_expert_agile_manage_colors: Otwiera osobny ekran; najpierw zapisz ten formularz
+  label_expert_agile_color: Kolor
+  label_expert_agile_color_clear: Bez koloru
+  label_expert_agile_color_a11y_open: Otwórz próbnik kolorów
+  label_expert_agile_color_a11y_marker: 'Nasycenie: {s}. Jasność: {v}.'
+  label_expert_agile_color_a11y_hue: Suwak odcienia
+  label_expert_agile_color_a11y_alpha: Suwak krycia
+  label_expert_agile_color_a11y_input: Pole wartości koloru
+  label_expert_agile_color_a11y_format: Format koloru
+  label_expert_agile_color_a11y_swatch: Próbka koloru
+  label_expert_agile_color_a11y_instruction: Wybór nasycenia i jasności. Użyj strzałek w górę, w dół, w lewo i w prawo.
+  error_expert_agile_color_invalid: 'To nie jest kolor, pozostawiono bez zmian: %{names}. Użyj wartości szesnastkowej, np. #3d7ec4.'
+  label_expert_agile_color_base_issue_status: Status
+  label_expert_agile_color_base_issue_priority: Priorytet
