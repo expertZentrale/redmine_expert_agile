@@ -11,6 +11,8 @@ Release-Workflow die Release-Notes. Diese Datei ist die deutsche Spiegelung.
 
 ## [Unreleased]
 
+## [0.14.0] - 2026-11-30
+
 ### Hinzugefuegt
 
 - **Polnische Übersetzung** (`config/locales/pl.yml`), mit den Begriffen der polnischen Redmine-Übersetzung.

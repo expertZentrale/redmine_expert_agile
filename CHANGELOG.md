@@ -11,6 +11,8 @@ notes from the section matching the pushed tag.
 
 ## [Unreleased]
 
+## [0.14.0] - 2026-11-30
+
 ### Added
 
 - **Polish translation** (`config/locales/pl.yml`), using the terms of Redmine core's Polish locale.
