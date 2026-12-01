@@ -364,8 +364,42 @@
 .ea-sidebar-nav { list-style: none; padding-left: 0; margin: 0 0 10px; }
 .ea-sidebar-nav li { margin: 2px 0; }
 .ea-sidebar-nav a.selected { font-weight: bold; }
-.ea-sidebar-nav a.ea-sprint-active { font-weight: bold; }
 .ea-sidebar-nav a.ea-sprint-closed { color: #8a919b; }
+.ea-sprint-badge {
+  display: inline-block;
+  margin-inline-start: 4px;
+  padding: 0 5px;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+  font-size: 0.8em;
+  font-weight: normal;
+}
+.ea-sprint-nav .ea-sprint-row { display: flex; align-items: center; gap: 4px; }
+.ea-sprint-nav .ea-sprint-link {
+  flex: 1;
+  min-width: 0;
+  padding: 5px 8px;
+  border-inline-start: 3px solid transparent;
+  border-radius: 4px;
+  overflow-wrap: anywhere;
+}
+.ea-sprint-nav .ea-sprint-link.selected {
+  border-inline-start-color: currentColor;
+  background-color: color-mix(in srgb, currentColor 12%, transparent);
+}
+.ea-sprint-nav .ea-sprint-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+}
+.ea-sprint-nav .ea-sprint-edit svg {
+  width: 16px;
+  height: 16px;
+}
 
 /* --- Swimlanes ----------------------------------------------------------- */
 

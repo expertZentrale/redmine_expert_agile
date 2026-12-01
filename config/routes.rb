@@ -10,6 +10,7 @@ RedmineApp::Application.routes.draw do
   # --- Board ------------------------------------------------------------
   get 'projects/:project_id/expert_agile/board', :to => 'expert_agile_boards#index',
       :as => 'project_expert_agile_board'
+  post 'projects/:project_id/expert_agile/board', :to => 'expert_agile_boards#index'
   get 'expert_agile/board', :to => 'expert_agile_boards#index',
       :as => 'expert_agile_board'
 

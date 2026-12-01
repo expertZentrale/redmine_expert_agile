@@ -650,6 +650,66 @@ class ExpertAgileBoardsControllerTest < Redmine::ControllerTest
     assert_select 'div.ea-card', 0
   end
 
+  def test_index_shows_only_active_sprint_cards
+    active = ExpertAgileSprint.create!(:project => @project, :name => 'Current sprint',
+                                      :start_date => Date.current, :end_date => Date.current + 14,
+                                      :status => ExpertAgileSprint::STATUS_ACTIVE)
+    next_sprint = ExpertAgileSprint.create!(:project => @project, :name => 'Next sprint',
+                                           :start_date => Date.current + 15, :end_date => Date.current + 29)
+    other, backlog = 2.times.map do |index|
+      copy = @issue.dup
+      copy.subject = "Sprint board control #{index}"
+      copy.save!
+      copy
+    end
+    @issue.create_expert_agile_data!(:sprint_id => active.id)
+    other.create_expert_agile_data!(:sprint_id => next_sprint.id)
+
+    get :index, :params => { :project_id => @project.id, :set_filter => '1' }
+    assert_response :success
+    [@issue, other, backlog].each do |issue|
+      assert_select "div.ea-card[data-issue-id='#{issue.id}']", 1
+    end
+
+    get :index, :params => { :project_id => @project.id, :set_filter => '1', :sprint_id => 'active' }
+    assert_response :success
+    assert_select 'div.ea-card', 1
+    assert_select "div.ea-card[data-issue-id='#{@issue.id}']", 1
+    assert_select 'select#sprint_id option[selected][value=active]', 1
+  end
+
+  def test_sprint_sidebar_restores_personal_board_options_and_separates_editing
+    sprint, other = %w[First Second].each_with_index.map do |name, index|
+      start = Date.current + index * 15
+      ExpertAgileSprint.create!(:project => @project, :name => name,
+                                :start_date => start, :end_date => start + 14,
+                                :status => index.zero? ? ExpertAgileSprint::STATUS_OPEN : ExpertAgileSprint::STATUS_ACTIVE)
+    end
+    @issue.create_expert_agile_data!(:sprint_id => sprint.id)
+    sprint_link = { :project_id => @project.id, :sprint_view => '1', :sprint_id => sprint.id }
+    post :index, :params => sprint_link.except(:sprint_view).merge(
+      :set_filter => '1', :board_status_ids => [@issue.status_id.to_s], :c => ['assigned_to'])
+    assert_response :see_other
+
+    get :index, :params => sprint_link.merge(:sprint_id => other.id)
+    assert_response :success
+    assert_select 'th.ea-column-header', :minimum => 2
+
+    @request.session.delete(ExpertAgileBoardsController::SESSION_KEY)
+    get :index, :params => sprint_link
+    assert_response :success
+    assert_select 'h2', :text => /First/
+    assert_select 'th.ea-column-header', 1
+    assert_select 'a.ea-sprint-link[aria-current=page]', :text => 'First', :count => 1
+    assert_select 'a.ea-sprint-link:not(.selected) .ea-sprint-badge', :text => 'Active', :count => 1
+    assert_select 'a.ea-sprint-edit', 0
+
+    @role.add_permission!(:manage_expert_agile_sprints)
+    get :index, :params => sprint_link
+    assert_response :success
+    assert_select 'a.ea-sprint-edit[href=?]', edit_project_expert_agile_sprint_path(@project, sprint), 1
+  end
+
   def test_index_requires_the_view_permission
     @role.remove_permission!(:view_expert_agile_board)
 

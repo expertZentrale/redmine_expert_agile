@@ -31,6 +31,11 @@ class ExpertAgileBoardsController < ApplicationController
     retrieve_board_query
     return render_error(:status => :unprocessable_entity) unless @query.valid?
 
+    if request.post?
+      remember_sprint_board if params[:set_filter].present?
+      filter_params = request.request_parameters.except('authenticity_token', 'utf8')
+      return redirect_to "#{project_expert_agile_board_path(@project)}?#{filter_params.to_query}", :status => :see_other
+    end
     @board_columns = @query.board_columns
     @swimlanes = @query.swimlanes
     respond_to do |format|
@@ -297,6 +302,16 @@ class ExpertAgileBoardsController < ApplicationController
         @query.apply_board_params(params)
       end
       session[SESSION_KEY] = { :id => @query.id, :project_id => @query.project_id } if persist
+    elsif persist && board_project && params[:sprint_view] == '1'
+      @query = ExpertAgileQuery.new(:name => '_', :project => board_project)
+      @query.sprint_id = params[:sprint_id]
+      sprint = @query.board_sprint
+      if sprint && User.current.logged?
+        state = User.current.pref[:expert_agile_sprint_boards]&.[](sprint_board_key(sprint))
+        @query = board_from_state(state) if state
+        @query.sprint_id = sprint.id
+      end
+      store_board_session_state
     elsif params[:set_filter].present? || session_state_stale?
       @query = ExpertAgileQuery.new(:name => '_', :project => board_project)
       @query.build_from_params(params)
@@ -339,7 +354,11 @@ class ExpertAgileBoardsController < ApplicationController
   # The whole serialized options hash plus every filter could push the cookie
   # session past its 4 KB limit on a large filter set.
   def store_board_session_state
-    session[SESSION_KEY] = {
+    session[SESSION_KEY] = board_state
+  end
+
+  def board_state
+    {
       :project_id => @query.project_id,
       :filters => @query.filters,
       :group_by => @query.group_by,
@@ -347,6 +366,25 @@ class ExpertAgileBoardsController < ApplicationController
       :sort => @query.sort_criteria.to_a,
       :board => @query.board_session_options
     }
+  end
+
+  def sprint_board_key(sprint)
+    "#{board_project.id}:#{sprint.id}"
+  end
+
+  def remember_sprint_board
+    return unless board_project && User.current.logged? && @query.new_record?
+    sprint = @query.board_sprint
+    return unless sprint
+
+    preference = User.current.pref
+    state = board_state
+    boards = preference[:expert_agile_sprint_boards] || {}
+    key = sprint_board_key(sprint)
+    return if boards[key] == state
+
+    preference[:expert_agile_sprint_boards] = boards.merge(key => state)
+    preference.save!
   end
 
   def restore_board_from_session(persist: true)
@@ -364,6 +402,10 @@ class ExpertAgileBoardsController < ApplicationController
       return ExpertAgileQuery.new(:name => '_', :project => board_project)
     end
 
+    board_from_state(state)
+  end
+
+  def board_from_state(state)
     query = ExpertAgileQuery.new(:name => '_', :project => board_project)
     query.filters = state[:filters] || {}
     query.group_by = state[:group_by]
