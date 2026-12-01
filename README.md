@@ -195,12 +195,23 @@ project settings. A project runs one active sprint at a time.
 ![Sprints tab in the project settings listing five sprints with their status, start and due date:
 one active, one open and three closed](docs/screenshots/en/04-sprints.png)
 
-A board becomes a sprint board through the **Sprint** selector in its options panel: pick one
-sprint, or *Active sprint* to follow whichever sprint is running, so a saved sprint board never
-has to be re-pointed when the next iteration starts. Columns, counts and totals then cover only
-that sprint's issues. The same works from a link — `…/expert_agile/board?set_filter=1&sprint_id=41`
-or `sprint_id=active`. Only sprints the project may plan into are accepted; any other id, or
-*Active sprint* while none is running, shows an empty board rather than every issue.
+Click a sprint name in the **Sprints** section of the project sidebar to open its board. The sidebar highlights the sprint being viewed, and an **Active**
+badge marks the running sprint independently. The pencil next to the name opens
+the editor for users who can manage sprints.
+
+When signed in, click **Apply** on the sprint board to remember your filters,
+status columns, card fields, and other board options for that project and
+sprint. Clicking the sprint name again restores your settings without changing
+anyone else's view or modifying a saved board.
+
+You can also use the **Sprint** selector in the board's options panel: pick one
+sprint, or *Active sprint* to follow whichever sprint is running, so a saved
+sprint board never has to be re-pointed when the next iteration starts.
+Columns, counts and totals then cover only that sprint's issues. The same works
+from a link — `…/expert_agile/board?set_filter=1&sprint_id=41`
+or `sprint_id=active`. Only sprints the project may plan into are accepted; any
+other id, or *Active sprint* while none is running, shows an empty board rather
+than every issue.
 
 ![Board options opened above the sprint board: card fields, appearance settings with the Sprint
 selector set to "Active sprint (follows automatically)", and the status columns with their WIP
@@ -406,7 +417,7 @@ The plugin bundles the following components under their own licenses. Their lice
 kept intact in the shipped files.
 
 | Component | Version | License | Copyright | Path |
-|-----------|---------|---------|-----------|------|
+| ----------- | --------- | --------- | ----------- | ------ |
 | [Chart.js](https://www.chartjs.org) | 4.4.7 | MIT | © 2024 Chart.js Contributors | `assets/javascripts/chart.umd.min.js` |
 | [@kurkle/color](https://github.com/kurkle/color) | 0.3.2 | MIT | © 2023 Jukka Kurkela | bundled inside `assets/javascripts/chart.umd.min.js` |
 | [Coloris](https://coloris.js.org) | 0.25.0 | MIT | © 2021 Momo Bassit | `assets/javascripts/coloris.min.js`, `assets/stylesheets/coloris.min.css` |

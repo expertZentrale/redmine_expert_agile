@@ -11,6 +11,12 @@ notes from the section matching the pushed tag.
 
 ## [Unreleased]
 
+### Added
+
+- Open sprint boards directly from the project sidebar. The current view is
+highlighted separately from the active sprint, editing has its own pencil link,
+and **Apply** remembers personal board options per sprint.
+
 ## [0.14.0] - 2026-11-30
 
 ### Added
@@ -314,6 +320,7 @@ notes from the section matching the pushed tag.
 ## [0.5.5] - 2026-09-27
 
 ### Security
+
 - **Planning an issue into a sprint needs the planning permission everywhere.** The backlog
   planner requires *Manage backlog*, but the issue form, bulk edit, the issue REST API and the agile
   data endpoint accepted a sprint from anyone who may edit the issue. They now require the same
@@ -331,6 +338,7 @@ notes from the section matching the pushed tag.
 ## [0.5.4] - 2026-09-27
 
 ### Security
+
 - **The REST agile data endpoint let a user who may only add notes change story points and
   sprints.** `PUT /issues/:id/expert_agile_data` was exempt from the permission check and gated
   only on `Issue#editable?`, which is true for anyone who may add notes, and it worked even with
@@ -358,6 +366,7 @@ notes from the section matching the pushed tag.
 ## [0.5.3] - 2026-09-27
 
 ### Security
+
 - **Any sprint of any project could be written onto an issue, and its name then read from the
   issue history.** The issue form, bulk edit and the issue REST API set the sprint through nested
   `expert_agile_data_attributes`, which accepted any sprint id. A user allowed to edit issues in
@@ -407,6 +416,7 @@ notes from the section matching the pushed tag.
 ## [0.5.2] - 2026-09-24
 
 ### Fixed
+
 - **On a parent project's board, moving a subproject card showed that subproject's counts.** With
   swimlanes by project, a move inside a subproject's lane turned the column headers into that
   lane's counts, and a move in another lane turned them back to the total. The server rebuilt the
@@ -420,6 +430,7 @@ notes from the section matching the pushed tag.
 ## [0.5.1] - 2026-09-24
 
 ### Fixed
+
 - **Column counts after a move were the counts from before it.** `board_scope` asks
   `board_columns` for the status ids it filters on, and `update` builds the siblings scope
   through `board_scope` before it saves the issue, so `@board_columns` was already memoised
@@ -442,6 +453,7 @@ notes from the section matching the pushed tag.
 ## [0.5.0] - 2026-09-23
 
 ### Changed
+
 - **Card colours can be any colour.** The colour screen uses a [Coloris](https://coloris.js.org/)
   picker (vendored, MIT) instead of a grid of 18 radio swatches: a colour area, a hue slider and
   a hex field, with the same 18 palette shades as swatches. Colours are stored as `#rrggbb`;
@@ -456,6 +468,7 @@ notes from the section matching the pushed tag.
 ## [0.4.0] - 2026-09-23
 
 ### Added
+
 - **Sprint boards.** The board can be narrowed to one sprint from a new *Sprint* selector in its
   options panel, or with `sprint_id=<id>` in the URL; *Active sprint* (`sprint_id=active`) follows
   whichever sprint is running, so a saved sprint board survives the next iteration unchanged.
@@ -466,12 +479,14 @@ notes from the section matching the pushed tag.
   rather than passing every issue off as the sprint.
 
 ### Fixed
+
 - **`release.yml` accepted malformed tags.** The semver check allowed the optional suffix to begin
   with `.`, so `v1.2.3.4` validated as semver, and accepted empty identifiers such as `1.2.3-a..b`.
 
 ## [0.3.2] - 2026-08-28
 
 ### Fixed
+
 - **A card from a subproject could not be moved on the parent project's board, and said only
   "the move could not be saved".** A board is not one project: a parent project's board carries
   its subprojects' issues and the global board carries everything, while the permission to move a
@@ -511,6 +526,7 @@ notes from the section matching the pushed tag.
 ## [0.3.1] - 2026-08-27
 
 ### Changed
+
 - **A move the workflow refuses now says which transition it refused, and what is open instead.**
   The board said "the workflow does not allow this status change", which leaves a user guessing
   whether they dropped the card in the wrong column, lack a permission, or hit a rule someone set
@@ -524,11 +540,13 @@ notes from the section matching the pushed tag.
 ## [0.3.0] - 2026-08-27
 
 ### Added
+
 - **The current colour is spelled out beside the palette**, as a swatch with the colour's name and
   its hex code, and it follows what you click rather than what was last saved. Which of nineteen
   swatches carries the marker is not something to read a table by.
 
 ### Removed
+
 - **Cards can no longer be coloured one issue at a time.** A board colours by what an issue *is* —
   its tracker, status, priority, project, assignee, or how its spent time compares to the estimate
   — and a colour set on a single issue is a note in a place nobody looks for one. The colour basis
@@ -542,6 +560,7 @@ notes from the section matching the pushed tag.
   page.
 
 ### Fixed
+
 - **The colour picker showed no colours.** 0.2.3 replaced the colour dropdowns with swatches, but
   neither screen that shows them loads the plugin's stylesheet — it is pulled in by the board, the
   backlog and the charts, and the card colour screen and the issue form are none of those. Without
@@ -561,6 +580,7 @@ notes from the section matching the pushed tag.
 ## [0.2.3] - 2026-08-26
 
 ### Changed
+
 - **Card colours are picked from the palette itself instead of from a list of colour names.** Both
   places that assign one — the administration screen and the colour field on an issue — offered a
   dropdown reading "Green", "Light green", "Turquoise", so the one thing you needed to see while
@@ -582,6 +602,7 @@ notes from the section matching the pushed tag.
   unchanged and keeps its address.
 
 ### Fixed
+
 - **The plugin's administration entry had no icon on Redmine 6 and newer.** It asked for the icon
   named "palette" from the plugin's own icon sprite, which this plugin never shipped — and an icon
   requested that way is not looked up in Redmine's core set, so nothing was drawn and the entry
@@ -591,6 +612,7 @@ notes from the section matching the pushed tag.
 ## [0.2.2] - 2026-08-26
 
 ### Fixed
+
 - **A move the workflow refused was still shown as done.** Dragging a card to a column the
   workflow does not allow reported the refusal — and then left the card lying in the target
   column, as though the board had accepted the move it had just called impossible. Only a reload
@@ -607,6 +629,7 @@ notes from the section matching the pushed tag.
 ## [0.2.1] - 2026-08-19
 
 ### Fixed
+
 - **Cards could not be reordered inside the "New" column.** A card dropped between two others
   jumped to the top of the column instead of staying where it was dropped, and only that column
   was affected. Ranks are created lazily — an issue nobody has dragged yet carries no rank at all
@@ -627,6 +650,7 @@ notes from the section matching the pushed tag.
 ## [0.2.0] - 2026-08-14
 
 ### Security
+
 - **A saved board or backlog could be opened by anyone who knew its id.** Both lookups resolved
   the id straight from the table, so a private board belonging to another user opened for any
   member of the project — its name and its whole filter set, though not issue data, which
