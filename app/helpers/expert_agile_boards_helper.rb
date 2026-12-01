@@ -301,6 +301,31 @@ module ExpertAgileBoardsHelper
     project ? project_expert_agile_board_path(project) : expert_agile_board_path
   end
 
+  # Carry the board on screen, including unsaved tweaks. A saved board keeps
+  # its id so these settings override it for one request without updating it.
+  def expert_agile_board_state_params(query)
+    filters = query.filters
+    state = {
+      :set_filter => '1',
+      :f => filters.keys + [''],
+      :op => filters.transform_values { |filter| filter[:operator] },
+      :v => filters.transform_values { |filter| filter[:values] },
+      :c => query.columns.map { |column| column.name.to_s } + [''],
+      :group_by => query.group_by.to_s,
+      :sort => query.sort_criteria.to_param,
+      :board_status_ids => query.board_status_ids.map(&:to_s) + [''],
+      :board_column_order => query.board_column_order.join(','),
+      :wip_limits => query.wip_limits.transform_values { |bounds| bounds.map(&:to_s) },
+      :color_base => query.color_base,
+      :board_type => query.board_type,
+      :show_avatar => query.show_avatar? ? '1' : '0',
+      :hide_epics => query.hide_epics? ? '1' : '0',
+      :sprint_id => query.sprint_id.to_s
+    }
+    state[:query_id] = query.id if query.persisted?
+    state
+  end
+
   # The `new` action, not the collection path: the save link re-submits the
   # board form to it so the configuration the user is looking at arrives with
   # the request. Pointing at the collection path GETs #index, which just
@@ -340,6 +365,7 @@ module ExpertAgileBoardsHelper
       :updateUrlTemplate => update_expert_agile_board_issue_path(:id => '__ID__'),
       :tooltipUrlTemplate => expert_agile_board_issue_tooltip_path(:id => '__ID__'),
       :queryId => query.id,
+      :stateParams => (expert_agile_board_state_params(query) if query.persisted? && params[:set_filter].present?),
       :projectId => project&.id,
       :editable => User.current.allowed_to?(:edit_expert_agile_board, project, :global => project.nil?),
       :columns => query.board_columns.map(&:to_h),

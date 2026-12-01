@@ -219,9 +219,9 @@ Ein Klick auf den Namen unter **Sprints** in der Projekt-Seitenleiste oeffnet da
 Die Seitenleiste hebt den angezeigten Sprint hervor; die Kennzeichnung **Aktiv** markiert unabhaengig
 davon den laufenden Sprint. Wer Sprints verwalten darf, kann sie ueber das Stiftsymbol bearbeiten.
 
-Mit **Anwenden** werden fuer angemeldete Benutzer Filter, Statusspalten, Kartenfelder und weitere
-Board-Optionen pro Projekt und Sprint gespeichert. Ein erneuter Klick auf den Sprintnamen stellt
-die eigenen Einstellungen wieder her, ohne andere Ansichten oder gespeicherte Boards zu aendern.
+Beim Sprintwechsel ueber die Board-Seitenleiste bleiben die aktuellen Filter, Statusspalten,
+Kartenfelder und weiteren Board-Optionen erhalten. Bei einem gespeicherten Board betrifft der
+Wechsel nur die aktuelle Ansicht, ohne die gespeicherten Einstellungen zu aendern.
 
 Alternativ laesst sich das Board ueber die Auswahl **Sprint** in seinen Optionen einschraenken: entweder ein
 bestimmter Sprint oder *Aktiver Sprint (automatisch)*, der dem jeweils laufenden Sprint folgt, sodass

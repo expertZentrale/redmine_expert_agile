@@ -9,9 +9,10 @@
 <h3><%= l(:label_expert_agile) %></h3>
 <% on_board = controller_name == 'expert_agile_boards' %>
 <% current_sprint = @query.board_sprint if on_board %>
+<% board_state = on_board ? expert_agile_board_state_params(@query) : { :set_filter => '1' } %>
 <ul class="ea-sidebar-nav">
   <li><%= link_to l(:label_expert_agile_board),
-                  current_sprint ? project_expert_agile_board_path(@project, :set_filter => '1') : board_path_for(@project),
+                  current_sprint ? project_expert_agile_board_path(@project, board_state.merge(:sprint_id => '')) : board_path_for(@project),
                   :class => (on_board && !current_sprint ? 'selected' : nil) %></li>
   <% if User.current.allowed_to?(:view_expert_agile_charts, @project, :global => @project.nil?) %>
     <li><%= link_to l(:label_expert_agile_charts),
@@ -41,7 +42,7 @@
       <% selected = sprint == current_sprint %>
       <li class="ea-sprint-row">
         <%= link_to(
-                    project_expert_agile_board_path(@project, :sprint_view => '1', :sprint_id => sprint.id),
+                    project_expert_agile_board_path(@project, board_state.merge(:sprint_id => sprint.id)),
                     :class => ['ea-sprint-link', "ea-sprint-#{sprint.status_name}", ('selected' if selected)].compact.join(' '),
                     :aria => { :current => ('page' if selected) }) do %>
           <%= sprint.name %>

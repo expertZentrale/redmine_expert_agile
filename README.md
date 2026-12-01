@@ -199,10 +199,9 @@ Click a sprint name in the **Sprints** section of the project sidebar to open it
 badge marks the running sprint independently. The pencil next to the name opens
 the editor for users who can manage sprints.
 
-When signed in, click **Apply** on the sprint board to remember your filters,
-status columns, card fields, and other board options for that project and
-sprint. Clicking the sprint name again restores your settings without changing
-anyone else's view or modifying a saved board.
+Switching sprints from the board sidebar keeps the filters, status columns,
+card fields, and other options currently on screen. On a saved board, the
+switch affects only the current view and does not change the saved settings.
 
 You can also use the **Sprint** selector in the board's options panel: pick one
 sprint, or *Active sprint* to follow whichever sprint is running, so a saved

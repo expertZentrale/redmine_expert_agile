@@ -13,9 +13,9 @@ Release-Workflow die Release-Notes. Diese Datei ist die deutsche Spiegelung.
 
 ### Hinzugefuegt
 
-- Sprint-Boards direkt aus der Projekt-Seitenleiste oeffnen. Die aktuelle Ansicht und der aktive
-  Sprint werden getrennt markiert. Ein Stiftsymbol oeffnet die Bearbeitung, und **Anwenden**
-  speichert die persoenlichen Board-Optionen pro Sprint.
+- Sprint-Boards direkt aus der Projekt-Seitenleiste oeffnen, ohne die aktuellen Board-Optionen
+  zu verlieren. Die aktuelle Ansicht und der aktive Sprint werden getrennt markiert. Ein
+  Stiftsymbol oeffnet die Bearbeitung.
 
 ## [0.14.0] - 2026-11-30
 

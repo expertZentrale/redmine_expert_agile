@@ -678,25 +678,20 @@ class ExpertAgileBoardsControllerTest < Redmine::ControllerTest
     assert_select 'select#sprint_id option[selected][value=active]', 1
   end
 
-  def test_sprint_sidebar_restores_personal_board_options_and_separates_editing
+  def test_sprint_sidebar_carries_board_options_and_separates_editing
     sprint, other = %w[First Second].each_with_index.map do |name, index|
       start = Date.current + index * 15
       ExpertAgileSprint.create!(:project => @project, :name => name,
                                 :start_date => start, :end_date => start + 14,
                                 :status => index.zero? ? ExpertAgileSprint::STATUS_OPEN : ExpertAgileSprint::STATUS_ACTIVE)
     end
-    @issue.create_expert_agile_data!(:sprint_id => sprint.id)
-    sprint_link = { :project_id => @project.id, :sprint_view => '1', :sprint_id => sprint.id }
-    post :index, :params => sprint_link.except(:sprint_view).merge(
-      :set_filter => '1', :board_status_ids => [@issue.status_id.to_s], :c => ['assigned_to'])
-    assert_response :see_other
+    @issue.create_expert_agile_data!(:sprint_id => other.id)
+    board_params = { :project_id => @project.id, :set_filter => '1', :sprint_id => sprint.id,
+                     :board_status_ids => [@issue.status_id.to_s], :c => ['assigned_to'],
+                     :f => ['tracker_id'], :op => { 'tracker_id' => '=' },
+                     :v => { 'tracker_id' => [@issue.tracker_id.to_s] }, :show_avatar => '0' }
 
-    get :index, :params => sprint_link.merge(:sprint_id => other.id)
-    assert_response :success
-    assert_select 'th.ea-column-header', :minimum => 2
-
-    @request.session.delete(ExpertAgileBoardsController::SESSION_KEY)
-    get :index, :params => sprint_link
+    get :index, :params => board_params
     assert_response :success
     assert_select 'h2', :text => /First/
     assert_select 'th.ea-column-header', 1
@@ -704,10 +699,55 @@ class ExpertAgileBoardsControllerTest < Redmine::ControllerTest
     assert_select 'a.ea-sprint-link:not(.selected) .ea-sprint-badge', :text => 'Active', :count => 1
     assert_select 'a.ea-sprint-edit', 0
 
+    link = css_select('a.ea-sprint-link.ea-sprint-active').first['href']
+    state = Rack::Utils.parse_nested_query(URI.parse(link).query)
+    assert_equal other.id.to_s, state['sprint_id']
+    assert_includes state['c'], 'assigned_to'
+    assert_equal board_params[:v], state['v']
+    assert_equal '0', state['show_avatar']
+    get :index, :params => state.merge(:project_id => @project.id)
+    assert_response :success
+    assert_select 'h2', :text => /Second/
+    assert_select 'th.ea-column-header', 1
+    assert_select "div.ea-card[data-issue-id='#{@issue.id}']", 1
+
     @role.add_permission!(:manage_expert_agile_sprints)
-    get :index, :params => sprint_link
+    get :index, :params => board_params
     assert_response :success
     assert_select 'a.ea-sprint-edit[href=?]', edit_project_expert_agile_sprint_path(@project, sprint), 1
+  end
+
+  def test_sprint_sidebar_only_overrides_a_saved_board_for_the_request
+    sprint = ExpertAgileSprint.create!(:project => @project, :name => 'Sprint one',
+                                      :start_date => Date.current, :end_date => Date.current + 14)
+    query = ExpertAgileQuery.create!(:project => @project, :name => 'My saved board', :user_id => 2,
+                                     :column_names => [:tracker])
+    get :index, :params => { :project_id => @project.id, :query_id => query.id, :set_filter => '1',
+                             :c => ['priority'], :f => [''], :group_by => 'assigned_to',
+                             :sort => 'priority:desc', :wip_limits => { @issue.status_id.to_s => ['', '3'] } }
+    assert_response :success
+    link = css_select('a.ea-sprint-link').first['href']
+    state = Rack::Utils.parse_nested_query(URI.parse(link).query)
+    assert_equal query.id.to_s, state['query_id']
+    assert_equal sprint.id.to_s, state['sprint_id']
+    assert_equal [''], state['f']
+    assert_includes state['c'], 'priority'
+    assert_equal 'assigned_to', state['group_by']
+    assert_equal 'priority:desc', state['sort']
+    assert_equal ['', '3'], state['wip_limits'][@issue.status_id.to_s]
+
+    get :index, :params => state.merge(:project_id => @project.id)
+    assert_response :success
+    assert_select 'h2', :text => 'My saved board: Sprint one'
+    payload = JSON.parse(css_select('#ea-board-data').first.text)
+    assert_equal sprint.id.to_s, payload.dig('stateParams', 'sprint_id')
+    assert_includes payload.dig('stateParams', 'c'), 'priority'
+    assert_nil query.reload.sprint_id
+    assert_equal [:tracker], query.column_names
+
+    get :index, :params => { :project_id => @project.id, :query_id => query.id }
+    assert_response :success
+    assert_select 'h2', :text => 'My saved board'
   end
 
   def test_index_requires_the_view_permission

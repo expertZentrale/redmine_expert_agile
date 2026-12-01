@@ -13,9 +13,9 @@ notes from the section matching the pushed tag.
 
 ### Added
 
-- Open sprint boards directly from the project sidebar. The current view is
-highlighted separately from the active sprint, editing has its own pencil link,
-and **Apply** remembers personal board options per sprint.
+- Open sprint boards directly from the project sidebar without losing the
+  current board settings. The viewed sprint is highlighted separately from the
+  active sprint, and editing has its own pencil link.
 
 ## [0.14.0] - 2026-11-30
 
