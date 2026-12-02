@@ -82,10 +82,10 @@ read/write on that repo only); without it the site catches up on its weekly cron
 never fails a release.
 
 Credit outside contributors: when a PR from outside the team adds a feature, a translation or a
-fix, its CHANGELOG entry closes with `Contributed by [@login](https://github.com/login).` (DE:
-`Beigetragen von …`), followed by links to the PR and, if there is one, its issue, so the release
-notes carry the credit. A merged outside PR without an entry gets one in the next release at the
-latest.
+fix, its CHANGELOG entry credits them after the text with
+`Contributed by [@login](https://github.com/login).` (DE: `Beigetragen von …`), followed by links
+to the PR and, if there is one, its issue, so the release notes carry the credit. A merged outside
+PR without an entry gets one in the next release at the latest.
 
 Every release also updates `docs/redmine_org/` — Textile (not Markdown: `h3.`, `*bold*`, `@code@`,
 `"label":url`) copy-paste sources for <https://www.redmine.org/plugins/redmine_expert_agile>, part
