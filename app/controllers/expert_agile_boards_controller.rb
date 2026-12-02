@@ -295,6 +295,8 @@ class ExpertAgileBoardsController < ApplicationController
       if params[:set_filter].present?
         @query.build_from_params(params)
         @query.apply_board_params(params)
+      elsif params.key?(:sprint_id)
+        @query.sprint_id = params[:sprint_id]
       end
       session[SESSION_KEY] = { :id => @query.id, :project_id => @query.project_id } if persist
     elsif params[:set_filter].present? || session_state_stale?
@@ -304,6 +306,12 @@ class ExpertAgileBoardsController < ApplicationController
       store_board_session_state if persist
     else
       @query = restore_board_from_session(:persist => persist)
+      # Links from the planner or charts switch the sprint without resetting
+      # this project's board. A saved board still gets a request-only override.
+      if params.key?(:sprint_id)
+        @query.sprint_id = params[:sprint_id]
+        store_board_session_state if persist && @query.new_record?
+      end
     end
     @query
   end

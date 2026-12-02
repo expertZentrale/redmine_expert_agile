@@ -365,7 +365,8 @@ module ExpertAgileBoardsHelper
       :updateUrlTemplate => update_expert_agile_board_issue_path(:id => '__ID__'),
       :tooltipUrlTemplate => expert_agile_board_issue_tooltip_path(:id => '__ID__'),
       :queryId => query.id,
-      :stateParams => (expert_agile_board_state_params(query) if query.persisted? && params[:set_filter].present?),
+      :stateParams => (expert_agile_board_state_params(query) if query.persisted? &&
+        (params[:set_filter].present? || params.key?(:sprint_id))),
       :projectId => project&.id,
       :editable => User.current.allowed_to?(:edit_expert_agile_board, project, :global => project.nil?),
       :columns => query.board_columns.map(&:to_h),

@@ -416,7 +416,7 @@ The plugin bundles the following components under their own licenses. Their lice
 kept intact in the shipped files.
 
 | Component | Version | License | Copyright | Path |
-| ----------- | --------- | --------- | ----------- | ------ |
+|-----------|---------|---------|-----------|------|
 | [Chart.js](https://www.chartjs.org) | 4.4.7 | MIT | © 2024 Chart.js Contributors | `assets/javascripts/chart.umd.min.js` |
 | [@kurkle/color](https://github.com/kurkle/color) | 0.3.2 | MIT | © 2023 Jukka Kurkela | bundled inside `assets/javascripts/chart.umd.min.js` |
 | [Coloris](https://coloris.js.org) | 0.25.0 | MIT | © 2021 Momo Bassit | `assets/javascripts/coloris.min.js`, `assets/stylesheets/coloris.min.css` |

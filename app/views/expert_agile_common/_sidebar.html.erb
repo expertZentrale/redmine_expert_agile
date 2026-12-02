@@ -9,7 +9,7 @@
 <h3><%= l(:label_expert_agile) %></h3>
 <% on_board = controller_name == 'expert_agile_boards' %>
 <% current_sprint = @query.board_sprint if on_board %>
-<% board_state = on_board ? expert_agile_board_state_params(@query) : { :set_filter => '1' } %>
+<% board_state = on_board ? expert_agile_board_state_params(@query) : {} %>
 <ul class="ea-sidebar-nav">
   <li><%= link_to l(:label_expert_agile_board),
                   current_sprint ? project_expert_agile_board_path(@project, board_state.merge(:sprint_id => '')) : board_path_for(@project),
@@ -33,36 +33,37 @@
 
 <% if @project && User.current.allowed_to?(:view_expert_agile_board, @project) %>
   <% manage_sprints = User.current.allowed_to?(:manage_expert_agile_sprints, @project) %>
-  <% sprints = @project.expert_agile_sprints.sorted.limit(8).to_a %>
+  <% sprints = @project.shared_expert_agile_sprints.sorted.limit(8).to_a %>
   <% sprints |= [current_sprint] if current_sprint %>
   <% if sprints.any? || manage_sprints %>
-  <h3><%= l(:label_expert_agile_sprint_plural) %></h3>
-  <ul class="ea-sidebar-nav ea-sprint-nav">
-    <% sprints.each do |sprint| %>
-      <% selected = sprint == current_sprint %>
-      <li class="ea-sprint-row">
-        <%= link_to(
-                    project_expert_agile_board_path(@project, board_state.merge(:sprint_id => sprint.id)),
-                    :class => ['ea-sprint-link', "ea-sprint-#{sprint.status_name}", ('selected' if selected)].compact.join(' '),
-                    :aria => { :current => ('page' if selected) }) do %>
-          <%= sprint.name %>
-          <% if sprint.active? %>
-            <span class="ea-sprint-badge"><%= l(:label_expert_agile_sprint_status_active) %></span>
+    <h3><%= l(:label_expert_agile_sprint_plural) %></h3>
+    <ul class="ea-sidebar-nav ea-sprint-nav">
+      <% sprints.each do |sprint| %>
+        <% selected = sprint == current_sprint %>
+        <% sprint_id = selected && @query.follows_active_sprint? ? ExpertAgileQuery::SPRINT_ACTIVE : sprint.id %>
+        <li class="ea-sprint-row">
+          <%= link_to(
+                      project_expert_agile_board_path(@project, board_state.merge(:sprint_id => sprint_id)),
+                      :class => ['ea-sprint-link', "ea-sprint-#{sprint.status_name}", ('selected' if selected)].compact.join(' '),
+                      :aria => { :current => ('page' if selected) }) do %>
+            <%= sprint.name %>
+            <% if sprint.active? %>
+              <span class="ea-sprint-badge"><%= l(:label_expert_agile_sprint_status_active) %></span>
+            <% end %>
           <% end %>
-        <% end %>
-        <% if manage_sprints && sprint.project_id == @project.id %>
-          <% edit_label = "#{l(:button_edit)}: #{sprint.name}" %>
-          <%= link_to (respond_to?(:sprite_icon) ? sprite_icon('edit') : ''),
-                      edit_project_expert_agile_sprint_path(@project, sprint),
-                      :class => (respond_to?(:sprite_icon) ? 'ea-sprint-edit' : 'ea-sprint-edit icon-only icon-edit'),
-                      :title => edit_label, :aria => { :label => edit_label } %>
-        <% end %>
-      </li>
-    <% end %>
-    <% if manage_sprints %>
-      <li><%= link_to l(:label_expert_agile_sprint_new),
-                    new_project_expert_agile_sprint_path(@project), :class => 'icon icon-add' %></li>
-    <% end %>
-  </ul>
+          <% if manage_sprints && sprint.project_id == @project.id %>
+            <% edit_label = "#{l(:button_edit)}: #{sprint.name}" %>
+            <%= link_to (respond_to?(:sprite_icon) ? sprite_icon('edit') : ''),
+                        edit_project_expert_agile_sprint_path(@project, sprint),
+                        :class => (respond_to?(:sprite_icon) ? 'ea-sprint-edit' : 'ea-sprint-edit icon-only icon-edit'),
+                        :title => edit_label, :aria => { :label => edit_label } %>
+          <% end %>
+        </li>
+      <% end %>
+      <% if manage_sprints %>
+        <li><%= link_to l(:label_expert_agile_sprint_new),
+                        new_project_expert_agile_sprint_path(@project), :class => 'icon icon-add' %></li>
+      <% end %>
+    </ul>
   <% end %>
 <% end %>

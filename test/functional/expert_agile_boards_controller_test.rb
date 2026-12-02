@@ -676,6 +676,8 @@ class ExpertAgileBoardsControllerTest < Redmine::ControllerTest
     assert_select 'div.ea-card', 1
     assert_select "div.ea-card[data-issue-id='#{@issue.id}']", 1
     assert_select 'select#sprint_id option[selected][value=active]', 1
+    link = css_select('a.ea-sprint-link[aria-current=page]').first['href']
+    assert_equal 'active', Rack::Utils.parse_nested_query(URI.parse(link).query)['sprint_id']
   end
 
   def test_sprint_sidebar_carries_board_options_and_separates_editing
@@ -748,6 +750,31 @@ class ExpertAgileBoardsControllerTest < Redmine::ControllerTest
     get :index, :params => { :project_id => @project.id, :query_id => query.id }
     assert_response :success
     assert_select 'h2', :text => 'My saved board'
+
+    # A link from the planner or charts has no query_id or set_filter.
+    get :index, :params => { :project_id => @project.id, :sprint_id => sprint.id }
+    assert_response :success
+    assert_select 'h2', :text => 'My saved board: Sprint one'
+    payload = JSON.parse(css_select('#ea-board-data').first.text)
+    assert_equal query.id, payload.dig('stateParams', 'query_id')
+    assert_equal sprint.id.to_s, payload.dig('stateParams', 'sprint_id')
+
+    get :index, :params => { :project_id => @project.id }
+    assert_response :success
+    assert_select 'h2', :text => 'My saved board'
+  end
+
+  def test_sprint_sidebar_lists_shared_sprints_without_edit_links
+    @role.add_permission!(:manage_expert_agile_sprints)
+    other_project = Project.find(2)
+    shared = ExpertAgileSprint.create!(:project => other_project, :name => 'Shared sprint',
+                                        :start_date => Date.current, :end_date => Date.current + 14,
+                                        :sharing => ExpertAgileSprint::SHARING_SYSTEM)
+
+    get :index, :params => { :project_id => @project.id }
+    assert_response :success
+    assert_select 'a.ea-sprint-link', :text => shared.name, :count => 1
+    assert_select 'a.ea-sprint-edit', 0
   end
 
   def test_index_requires_the_view_permission
