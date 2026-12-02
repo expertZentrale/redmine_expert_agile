@@ -95,6 +95,7 @@ it:
 
   # --- Sprints --------------------------------------------------------
   field_sprint: "Sprint"
+  field_expert_agile_sprint: "Sprint"
   label_expert_agile_sprint: "Sprint"
   label_expert_agile_sprint_plural: "Sprint"
   label_expert_agile_sprint_new: "Nuovo sprint"
