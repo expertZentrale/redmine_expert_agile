@@ -311,7 +311,8 @@ Release-Workflow die Release-Notes. Diese Datei ist die deutsche Spiegelung.
   "Beim Verschieben mir zuweisen" zurueckgenommen. In Swimlanes nach Projekt, Tracker, Status oder
   Autor kann nicht abgelegt werden.
   Beigetragen von [@idevchris](https://github.com/idevchris).
-  ([#51](https://github.com/expertZentrale/redmine_expert_agile/pull/51))
+  ([#37](https://github.com/expertZentrale/redmine_expert_agile/issues/37),
+  [#51](https://github.com/expertZentrale/redmine_expert_agile/pull/51))
 
 ### Behoben
 
@@ -323,11 +324,15 @@ Release-Workflow die Release-Notes. Diese Datei ist die deutsche Spiegelung.
   solcher Zug doch den Server, lehnt dieser ihn ab, samt Statuswechsel. Swimlanes der vier Felder
   oben nehmen die Karte an und schreiben das Feld.
   Beigetragen von [@idevchris](https://github.com/idevchris).
-  ([#51](https://github.com/expertZentrale/redmine_expert_agile/pull/51))
+  ([#37](https://github.com/expertZentrale/redmine_expert_agile/issues/37),
+  [#51](https://github.com/expertZentrale/redmine_expert_agile/pull/51))
 - **Die Summen der Swimlanes veralteten nach einem Zug.** Die Swimlane-Baender behielten ihre
   Ticket- und Story-Point-Zahlen bis zum naechsten Neuladen. Ein Zug liefert jetzt die Summen
   aller Swimlanes, und eine Karte, deren Swimlane sich als Nebenwirkung des Zugs geaendert hat
   (Uebernehmen auf einem Board nach Bearbeiter), wird in ihre neue Swimlane gesetzt.
+  Beigetragen von [@idevchris](https://github.com/idevchris).
+  ([#37](https://github.com/expertZentrale/redmine_expert_agile/issues/37),
+  [#51](https://github.com/expertZentrale/redmine_expert_agile/pull/51))
 
 ## [0.6.1] - 2026-10-01
 

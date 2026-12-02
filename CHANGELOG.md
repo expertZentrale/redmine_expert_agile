@@ -286,7 +286,8 @@ notes from the section matching the pushed tag.
   unassigned lane is not undone by "Assign to me when moving a card". Lanes by project, tracker, status or author
   cannot be dropped into.
   Contributed by [@idevchris](https://github.com/idevchris).
-  ([#51](https://github.com/expertZentrale/redmine_expert_agile/pull/51))
+  ([#37](https://github.com/expertZentrale/redmine_expert_agile/issues/37),
+  [#51](https://github.com/expertZentrale/redmine_expert_agile/pull/51))
 
 ### Fixed
 
@@ -297,11 +298,15 @@ notes from the section matching the pushed tag.
   without a request or a message. The server refuses such a move as well, status change included,
   should one reach it. Lanes of the four fields above take the card and write it.
   Contributed by [@idevchris](https://github.com/idevchris).
-  ([#51](https://github.com/expertZentrale/redmine_expert_agile/pull/51))
+  ([#37](https://github.com/expertZentrale/redmine_expert_agile/issues/37),
+  [#51](https://github.com/expertZentrale/redmine_expert_agile/pull/51))
 - **Swimlane totals went stale after a move.** The lane bands kept their issue and story point
   counts until the next reload. A move now answers with the totals of every lane, and a card whose
   lane changed as a side effect of the move (claiming it on a board grouped by assignee) is put
   into its new lane.
+  Contributed by [@idevchris](https://github.com/idevchris).
+  ([#37](https://github.com/expertZentrale/redmine_expert_agile/issues/37),
+  [#51](https://github.com/expertZentrale/redmine_expert_agile/pull/51))
 
 ## [0.6.1] - 2026-10-01
 
