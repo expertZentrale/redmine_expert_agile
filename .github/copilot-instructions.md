@@ -163,10 +163,15 @@ of the release commit:
   still passes the filters (`shows_issue?`). `planner_layout` (`columns`|`list`) is a query option like
   `container_type` — a plain switch link, kept in the session, a request-only tweak on a saved planner,
   defaulting to the `planner_default_layout` setting; the list layout is CSS over the same card partial.
+  `sprint_descriptions` is a planner option too (off unless set, a session key, in the state params): sprint
+  lanes then carry the description as escaped plain text, `white-space: pre-line`, never as wiki markup.
   Planner cards open core's context menu like board cards; `swapBacklog` redraws lanes, panel and island.
   `RedmineExpertAgile::Hierarchy` answers `children`, `parents` and `descendant_rows` (epic overview,
   `ExpertAgileEpicsController`) for a whole list in one visible-scoped query each; cards read them
   through `ExpertAgileQuery#card_story` / `#card_subtasks`, batch-loaded by `load_for_board`.
+  The issue page's read-only sprint row (`Hooks#shown_sprint`) needs `sprints_on?` like the form's selector
+  and `IssueQueryPatch.sprints_offered?` like the list's sprint column, and names a sprint only through
+  `nameable_sprint`, else `SprintQueryColumn::HiddenSprint`'s neutral label.
   The issue list's sprint filter (`expert_agile_sprint_id`, `active` resolved at query time) and
   column (`SprintQueryColumn`) come from `IssueQueryPatch`, and so does the epic filter
   (`expert_agile_epic_id`, while epics are on): everything below the chosen epics via the nested set,

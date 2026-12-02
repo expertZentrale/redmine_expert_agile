@@ -493,6 +493,75 @@ class IssuesIntegrationTest < Redmine::ControllerTest
 
   # The issue list with the sprint filter and column: a core page, so it is
   # rendered here like every other page the plugin touches.
+  # --- The sprint on the issue page --------------------------------------
+
+  def test_the_issue_page_shows_the_sprint_and_its_status
+    sprint = ExpertAgileSprint.create!(:project => @project, :name => 'Sprint Seite',
+                                       :status => ExpertAgileSprint::STATUS_ACTIVE,
+                                       :start_date => Date.new(2026, 1, 1), :end_date => Date.new(2026, 1, 14))
+    @issue.expert_agile_data!.update!(:sprint_id => sprint.id)
+
+    with_agile_settings('sprints_on' => '1') { get :show, :params => { :id => @issue.id } }
+
+    assert_response :success
+    assert_select '.attributes .expert-agile-sprint .label', :text => "#{l(:label_expert_agile_sprint)}:"
+    assert_select '.attributes .expert-agile-sprint .value',
+                  :text => /\ASprint Seite\s+\(#{l(:label_expert_agile_sprint_status_active)}\)\z/
+  end
+
+  def test_the_issue_page_shows_no_sprint_for_an_unplanned_issue
+    ExpertAgileSprint.create!(:project => @project, :name => 'Sprint Seite',
+                              :start_date => Date.new(2026, 1, 1), :end_date => Date.new(2026, 1, 14))
+
+    with_agile_settings('sprints_on' => '1') { get :show, :params => { :id => @issue.id } }
+
+    assert_response :success
+    assert_select '.expert-agile-sprint', 0
+  end
+
+  # Like the sprint selector on the form: nothing while sprints are off.
+  def test_the_issue_page_shows_no_sprint_while_sprints_are_off
+    sprint = ExpertAgileSprint.create!(:project => @project, :name => 'Sprint Seite',
+                                       :start_date => Date.new(2026, 1, 1), :end_date => Date.new(2026, 1, 14))
+    @issue.expert_agile_data!.update!(:sprint_id => sprint.id)
+
+    with_agile_settings('sprints_on' => '0') { get :show, :params => { :id => @issue.id } }
+
+    assert_response :success
+    assert_select '.expert-agile-sprint', 0
+  end
+
+  # Like the issue list's sprint column: only where the project plans with
+  # the plugin, and the planner alone is enough.
+  def test_the_issue_page_shows_the_sprint_only_where_an_agile_module_is_on
+    sprint = ExpertAgileSprint.create!(:project => @project, :name => 'Sprint Seite',
+                                       :start_date => Date.new(2026, 1, 1), :end_date => Date.new(2026, 1, 14))
+    @issue.expert_agile_data!.update!(:sprint_id => sprint.id)
+    @project.disable_module!(:expert_agile)
+
+    with_agile_settings('sprints_on' => '1') { get :show, :params => { :id => @issue.id } }
+    assert_select '.expert-agile-sprint .value', :text => /Sprint Seite/
+
+    @project.disable_module!(:expert_agile_backlog)
+    with_agile_settings('sprints_on' => '1') { get :show, :params => { :id => @issue.id } }
+    assert_select '.expert-agile-sprint', 0
+  end
+
+  # An issue can keep a sprint its project no longer shares. Its page says
+  # the issue is in a sprint without naming it, as the issue list does.
+  def test_the_issue_page_does_not_name_a_sprint_the_reader_cannot_see
+    foreign = foreign_sprint
+    @issue.expert_agile_data!.save!
+    @issue.expert_agile_data.update_column(:sprint_id, foreign.id)
+
+    with_agile_settings('sprints_on' => '1') { get :show, :params => { :id => @issue.id } }
+
+    assert_response :success
+    assert_select '.expert-agile-sprint .value', :text => l(:label_expert_agile_sprint_unavailable)
+    assert_select '.expert-agile-sprint-status', 0
+    assert_not_includes response.body, foreign.name
+  end
+
   def test_the_issue_list_filters_and_shows_the_sprint
     sprint = ExpertAgileSprint.create!(:project => @project, :name => 'Sprint Liste',
                                        :start_date => Date.new(2026, 1, 1), :end_date => Date.new(2026, 1, 14))

@@ -24,11 +24,11 @@ class ExpertAgileBacklogQuery < ExpertAgileQuery
     RedmineExpertAgile::Epics.enabled? ? CONTAINER_TYPES : CONTAINER_TYPES - [CONTAINER_EPIC]
   end
 
-  # Which containers are being planned into, and whether as columns or as a
-  # list, is display state like any other panel setting, so it has to survive
-  # a request the same way.
+  # Which containers are being planned into, whether as columns or as a
+  # list, and whether sprint lanes carry their description, is display state
+  # like any other panel setting, so it has to survive a request the same way.
   def self.session_option_keys
-    super + [:container_type, :planner_layout]
+    super + [:container_type, :planner_layout, :sprint_descriptions]
   end
 
   def container_type
@@ -67,6 +67,17 @@ class ExpertAgileBacklogQuery < ExpertAgileQuery
 
   def list_layout?
     planner_layout == LAYOUT_LIST
+  end
+
+  # Whether a sprint lane shows the sprint's description under its header.
+  # Off unless switched on: a description can run to several lines, and a
+  # planner saved before the option existed keeps its lanes as they were.
+  def sprint_descriptions?
+    options[:sprint_descriptions].to_s == '1'
+  end
+
+  def sprint_descriptions=(value)
+    options[:sprint_descriptions] = value.to_s == '1' ? '1' : '0'
   end
 
   # The lanes in the order they are drawn. As columns the backlog leads, as
@@ -123,7 +134,8 @@ class ExpertAgileBacklogQuery < ExpertAgileQuery
 
   # The planner's own part of the options panel. Redmine's build_from_params
   # covers filters, card fields and sorting; the inherited implementation covers
-  # colouring and the avatar. Only the container kind and the layout are left.
+  # colouring and the avatar. The container kind, the layout and the sprint
+  # descriptions are left.
   #
   # The board settings the parent also reads — status columns, WIP limits — are
   # inert here: the panel never offers them and `planning_scope` ignores where an
@@ -132,6 +144,7 @@ class ExpertAgileBacklogQuery < ExpertAgileQuery
     super
     self.container_type = params[:container_type] if params[:container_type].present?
     self.planner_layout = params[:planner_layout] if params[:planner_layout].present?
+    self.sprint_descriptions = params[:sprint_descriptions] if params.key?(:sprint_descriptions)
     self
   end
 

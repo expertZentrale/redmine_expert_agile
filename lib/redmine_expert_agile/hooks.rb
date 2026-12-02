@@ -58,8 +58,8 @@ module RedmineExpertAgile
       nil
     end
 
-    # Story points in the issue attribute table, and an epic's progress with
-    # a link to add an issue under it.
+    # Story points and the sprint in the issue attribute table, and an epic's
+    # progress with a link to add an issue under it.
     def view_issues_show_details_bottom(context = {})
       issue = context[:issue]
       caller = context[:hook_caller]
@@ -67,6 +67,10 @@ module RedmineExpertAgile
       if story_points_visible?(issue) && issue.story_points.present?
         out << caller.send(:render, :partial => 'issues/expert_agile_story_points',
                                     :locals => { :issue => issue })
+      end
+      if (sprint = shown_sprint(issue))
+        out << caller.send(:render, :partial => 'issues/expert_agile_sprint',
+                                    :locals => { :sprint => sprint })
       end
       # Wherever the project plans with epics, board or planner alike, as the
       # issue form's epic picker.
@@ -124,6 +128,23 @@ module RedmineExpertAgile
       return sprint if ExpertAgileSprint.visible.where(:id => sprint.id).exists?
 
       nil
+    end
+
+    # The sprint an issue is planned into, for its page: while sprints are on,
+    # as for the form's selector, and where the issue's project plans with the
+    # board or the planner, as for the issue list's sprint column. A sprint
+    # the reader may not have named to them is shown under the list's neutral
+    # label rather than left out, as an issue in some sprint is not the same
+    # as one in none.
+    def shown_sprint(issue)
+      return nil unless issue.is_a?(Issue) && issue.project && RedmineExpertAgile.sprints_on?
+      return nil unless RedmineExpertAgile::Patches::IssueQueryPatch.sprints_offered?(issue.project)
+
+      data = issue.expert_agile_data
+      return nil if data.nil? || data.sprint_id.nil?
+
+      nameable_sprint(data.sprint_id, issue) ||
+        RedmineExpertAgile::SprintQueryColumn::HiddenSprint.new(data.sprint_id)
     end
 
     def story_points_visible?(issue)
