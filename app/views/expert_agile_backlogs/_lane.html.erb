@@ -39,6 +39,13 @@
                   complete_project_expert_agile_sprint_path(@project, container, :back_url => request.fullpath),
                   :class => 'ea-backlog-lane-complete icon icon-checked' %>
     <% end %>
+    <%# The sprint's own words on what it is for, when the options ask for
+        them. Last in the header, so in the list layout it takes a row of its
+        own below the name, the dates and the completion link. Plain text as
+        entered: the sprint form has no wiki formatting. %>
+    <% if container.is_a?(ExpertAgileSprint) && @query.sprint_descriptions? && container.description.present? %>
+      <span class="ea-backlog-lane-description"><%= container.description.strip %></span>
+    <% end %>
   </h3>
 
   <div class="ea-cell ea-backlog-drop" data-drop-id="<%= container && container.id %>">

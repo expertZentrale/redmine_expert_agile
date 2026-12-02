@@ -60,6 +60,13 @@
             <%= check_box_tag 'show_avatar', '1', @query.show_avatar? %>
           </span>
         </p>
+        <p class="ea-options-row">
+          <label for="sprint_descriptions"><%= l(:label_expert_agile_planner_sprint_descriptions) %></label>
+          <span>
+            <%= hidden_field_tag 'sprint_descriptions', '0', :id => nil %>
+            <%= check_box_tag 'sprint_descriptions', '1', @query.sprint_descriptions? %>
+          </span>
+        </p>
         <% if RedmineExpertAgile::Epics.enabled? %>
           <p class="ea-options-row">
             <label for="hide_epics"><%= l(:label_expert_agile_planner_hide_epics) %></label>

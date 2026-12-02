@@ -946,6 +946,52 @@ class ExpertAgileBacklogsControllerTest < Redmine::ControllerTest
     assert_select "#ea-card-#{epic_a.id}"
   end
 
+  # --- Sprint descriptions ---------------------------------------------------
+
+  def test_sprint_descriptions_show_once_the_options_ask_for_them
+    sprint!(:description => "Goal: <b>ship</b>\nSecond line")
+
+    get :index, :params => { :project_id => @project.id }
+    assert_select '.ea-backlog-lane-description', 0
+    assert_select 'input[type=checkbox][name=sprint_descriptions]'
+    assert_select 'input[type=checkbox][name=sprint_descriptions][checked]', 0
+    assert_equal '0', JSON.parse(css_select('#ea-board-data').first.text)['stateParams']['sprint_descriptions']
+
+    get :index, :params => { :project_id => @project.id, :set_filter => '1', :sprint_descriptions => '1' }
+    assert_select 'input[type=checkbox][name=sprint_descriptions][checked=checked]'
+    # Plain text as typed, markup escaped and line breaks kept for the CSS.
+    # Compared as raw text: assert_select's :text collapses whitespace.
+    descriptions = css_select('.ea-backlog-lane-header .ea-backlog-lane-description')
+    assert_equal 1, descriptions.size
+    assert_equal "Goal: <b>ship</b>\nSecond line", descriptions.first.text
+    assert_select '.ea-backlog-lane-description b', 0
+    assert_equal '1', JSON.parse(css_select('#ea-board-data').first.text)['stateParams']['sprint_descriptions']
+
+    # Kept through the session, like the planner's other options.
+    get :index, :params => { :project_id => @project.id }
+    assert_select '.ea-backlog-lane-description', 1
+  end
+
+  def test_a_sprint_without_a_description_gets_no_empty_line
+    sprint!(:description => "  \n ")
+
+    get :index, :params => { :project_id => @project.id, :set_filter => '1', :sprint_descriptions => '1' }
+
+    assert_select '.ea-backlog-lane-description', 0
+  end
+
+  # Versions carry descriptions of their own; the option is the sprints'.
+  def test_version_lanes_show_no_description
+    Version.where(:project_id => @project.id).update_all(:status => 'open', :description => 'A version')
+
+    get :index, :params => { :project_id => @project.id, :set_filter => '1', :container_type => 'version',
+                             :sprint_descriptions => '1' }
+
+    assert_response :success
+    assert_select '.ea-backlog-lane[data-lane-key]', :minimum => 2
+    assert_select '.ea-backlog-lane-description', 0
+  end
+
   # --- Layout ----------------------------------------------------------------
 
   def test_columns_by_default_with_the_backlog_first

@@ -198,6 +198,7 @@ pl:
   label_expert_agile_show_avatar: Pokaż awatar osoby przypisanej
   label_expert_agile_hide_epics: Ukryj epiki na tablicy
   label_expert_agile_planner_hide_epics: Ukryj epiki jako karty
+  label_expert_agile_planner_sprint_descriptions: Pokaż opisy sprintów
   label_expert_agile_columns_and_limits: Kolumny i limity WIP
   label_expert_agile_wip_min: Min
   label_expert_agile_wip_max: Maks

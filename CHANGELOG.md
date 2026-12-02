@@ -11,6 +11,16 @@ notes from the section matching the pushed tag.
 
 ## [Unreleased]
 
+### Added
+
+- **The sprint on the issue page.** Wherever sprints are on and the project uses the board or the
+  planner, an issue's page shows the sprint it is planned into, read-only and with the sprint's
+  status, e.g. *Sprint 24 (Active)*. A sprint the reader may not see is shown as *(sprint not
+  available)*, as in the issue list. Before, the sprint was only visible on the edit form.
+- **Sprint descriptions in the planner.** The planner's options panel has *Show sprint
+  descriptions*, which puts each sprint's description under its lane header, as plain text with its
+  line breaks. Off by default; kept in the session and in a saved planner like the other options.
+
 ## [0.14.0] - 2026-11-30
 
 ### Added

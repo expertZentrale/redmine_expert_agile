@@ -578,6 +578,18 @@
   color: #7a828c;
 }
 
+/* A sprint's description, when the planner's options show it. Line breaks
+ * as typed; a long word or address wraps rather than widening the lane. */
+.ea-backlog-lane-description {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.82em;
+  font-weight: normal;
+  color: #5a616b;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
 .ea-backlog-status {
   display: inline-block;
   padding: 0 5px;
@@ -748,6 +760,7 @@
 .ea-backlog-list .ea-backlog-lane-title { justify-content: flex-start; align-items: center; }
 .ea-backlog-list .ea-backlog-lane-meta { display: inline; margin-top: 0; }
 .ea-backlog-list .ea-backlog-lane-complete { margin-left: auto; }
+.ea-backlog-list .ea-backlog-lane-description { flex-basis: 100%; margin-top: 0; }
 .ea-backlog-list .ea-backlog-lane-header .ea-epic-progress { margin-left: 0; }
 /* Stacked, the page scrolls rather than each lane: a scroll box inside the
  * page's own reads badly, and a long lane folds instead. */
