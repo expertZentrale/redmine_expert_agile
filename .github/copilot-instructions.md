@@ -81,6 +81,11 @@ A final step asks the plugin website (`expertZentrale/redmine-plugins`) to rebui
 read/write on that repo only); without it the site catches up on its weekly cron, and the step
 never fails a release.
 
+Credit outside contributors: when a PR from outside the team adds a feature, a translation or a
+fix, its CHANGELOG entry ends with `Contributed by [@login](https://github.com/login).` (DE:
+`Beigetragen von …`) and links its issue and PR, so the release notes carry the credit. A merged
+outside PR without an entry gets one in the next release at the latest.
+
 Every release also updates `docs/redmine_org/` — Textile (not Markdown: `h3.`, `*bold*`, `@code@`,
 `"label":url`) copy-paste sources for <https://www.redmine.org/plugins/redmine_expert_agile>, part
 of the release commit:
