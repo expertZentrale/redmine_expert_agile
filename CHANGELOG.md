@@ -25,11 +25,22 @@ notes from the section matching the pushed tag.
   descriptions*, which puts each sprint's description under its lane header, as plain text with its
   line breaks. Off by default; kept in the session and in a saved planner like the other options.
 
+### Fixed
+
+- **A sprint change showed a missing translation.** The issue history and the notification email
+  named the field *Translation missing: en.field_expert_agile_sprint* instead of *Sprint*. The
+  label is now there in all eight languages.
+  Contributed by [@ntenev](https://github.com/ntenev).
+  ([#96](https://github.com/expertZentrale/redmine_expert_agile/issues/96),
+  [#97](https://github.com/expertZentrale/redmine_expert_agile/pull/97))
+
 ## [0.14.0] - 2026-11-30
 
 ### Added
 
 - **Polish translation** (`config/locales/pl.yml`), using the terms of Redmine core's Polish locale.
+  Contributed by [@DefenduShootingSociety](https://github.com/DefenduShootingSociety).
+  ([#89](https://github.com/expertZentrale/redmine_expert_agile/pull/89))
 - **Epic picker on the issue form.** In projects with the Agile board or the backlog planner and
   an epic tracker, the issue form shows an *Epic* picker right under *Parent task*: the open epics
   of the project and its subprojects with their colour and progress, searchable by title or
@@ -176,6 +187,8 @@ notes from the section matching the pushed tag.
   — so the route that `authorize_global` guards on the very next line, that the README describes,
   and that the queries controller redirects to after a global board is saved, could never be
   opened. The filter now runs only where the URL names a project.
+  Contributed by [@idevchris](https://github.com/idevchris).
+  ([#56](https://github.com/expertZentrale/redmine_expert_agile/pull/56))
 
 ### Added
 
@@ -183,6 +196,8 @@ notes from the section matching the pushed tag.
   Activity and Issues, for anyone holding *View agile board* in at least one project. Before,
   nothing in the interface linked to the global board: it could only be reached by typing the
   URL, which is why the 404 above went unnoticed.
+  Contributed by [@idevchris](https://github.com/idevchris).
+  ([#56](https://github.com/expertZentrale/redmine_expert_agile/pull/56))
 
 ## [0.9.0] - 2026-10-13
 
@@ -260,6 +275,8 @@ notes from the section matching the pushed tag.
 - **The board's column headers stay in view.** Scrolling down a board taller than the window, the
   status headers stop at the top edge of the window and stay there until the board's last row has
   passed, so a long column never loses its name. They follow the board's sideways scrolling.
+  Contributed by [@idevchris](https://github.com/idevchris).
+  ([#53](https://github.com/expertZentrale/redmine_expert_agile/pull/53))
 
 ## [0.7.0] - 2026-10-02
 
@@ -272,6 +289,9 @@ notes from the section matching the pushed tag.
   and is saved together with a column change or refused together with it. Dropping into the
   unassigned lane is not undone by "Assign to me when moving a card". Lanes by project, tracker, status or author
   cannot be dropped into.
+  Contributed by [@idevchris](https://github.com/idevchris).
+  ([#37](https://github.com/expertZentrale/redmine_expert_agile/issues/37),
+  [#51](https://github.com/expertZentrale/redmine_expert_agile/pull/51))
 
 ### Fixed
 
@@ -281,10 +301,16 @@ notes from the section matching the pushed tag.
   lane: other lanes are marked blocked while it is dragged, and the card snaps back from them
   without a request or a message. The server refuses such a move as well, status change included,
   should one reach it. Lanes of the four fields above take the card and write it.
+  Contributed by [@idevchris](https://github.com/idevchris).
+  ([#37](https://github.com/expertZentrale/redmine_expert_agile/issues/37),
+  [#51](https://github.com/expertZentrale/redmine_expert_agile/pull/51))
 - **Swimlane totals went stale after a move.** The lane bands kept their issue and story point
   counts until the next reload. A move now answers with the totals of every lane, and a card whose
   lane changed as a side effect of the move (claiming it on a board grouped by assignee) is put
   into its new lane.
+  Contributed by [@idevchris](https://github.com/idevchris).
+  ([#37](https://github.com/expertZentrale/redmine_expert_agile/issues/37),
+  [#51](https://github.com/expertZentrale/redmine_expert_agile/pull/51))
 
 ## [0.6.1] - 2026-10-01
 

@@ -28,11 +28,22 @@ Release-Workflow die Release-Notes. Diese Datei ist die deutsche Spiegelung.
   mit seinen Zeilenumbruechen. Standardmaessig aus; bleibt wie die anderen Optionen in der Sitzung
   und in einem gespeicherten Planer erhalten.
 
+### Behoben
+
+- **Eine Sprint-Aenderung zeigte eine fehlende Uebersetzung.** Ticket-Historie und
+  Benachrichtigungsmail nannten das Feld *Translation missing: de.field_expert_agile_sprint* statt
+  *Sprint*. Die Bezeichnung gibt es jetzt in allen acht Sprachen.
+  Beigetragen von [@ntenev](https://github.com/ntenev).
+  ([#96](https://github.com/expertZentrale/redmine_expert_agile/issues/96),
+  [#97](https://github.com/expertZentrale/redmine_expert_agile/pull/97))
+
 ## [0.14.0] - 2026-11-30
 
 ### Hinzugefuegt
 
 - **Polnische Übersetzung** (`config/locales/pl.yml`), mit den Begriffen der polnischen Redmine-Übersetzung.
+  Beigetragen von [@DefenduShootingSociety](https://github.com/DefenduShootingSociety).
+  ([#89](https://github.com/expertZentrale/redmine_expert_agile/pull/89))
 - **Epic-Auswahl im Ticketformular.** In Projekten mit Agile-Board oder Backlog-Planer und einem
   Epic-Tracker zeigt das Ticketformular direkt unter *Uebergeordnetes Ticket* eine *Epic*-Auswahl:
   die offenen Epics des Projekts und seiner Unterprojekte mit Farbe und Fortschritt, durchsuchbar
@@ -191,6 +202,8 @@ Release-Workflow die Release-Notes. Diese Datei ist die deutsche Spiegelung.
   weiter `authorize_global` absichert, die die README beschreibt und auf die der
   Query-Controller nach dem Speichern eines globalen Boards weiterleitet, nie zu oeffnen. Der
   Filter laeuft jetzt nur noch dort, wo die URL ein Projekt nennt.
+  Beigetragen von [@idevchris](https://github.com/idevchris).
+  ([#56](https://github.com/expertZentrale/redmine_expert_agile/pull/56))
 
 ### Hinzugefuegt
 
@@ -198,6 +211,8 @@ Release-Workflow die Release-Notes. Diese Datei ist die deutsche Spiegelung.
   Aktivitaet und Tickets, fuer jeden mit dem Recht *Agile-Board ansehen* in mindestens einem
   Projekt. Bisher verlinkte nichts in der Oberflaeche auf das globale Board: man kam nur ueber
   die getippte URL hin, weshalb die 404 oben unbemerkt blieb.
+  Beigetragen von [@idevchris](https://github.com/idevchris).
+  ([#56](https://github.com/expertZentrale/redmine_expert_agile/pull/56))
 
 ## [0.9.0] - 2026-10-13
 
@@ -285,6 +300,8 @@ Release-Workflow die Release-Notes. Diese Datei ist die deutsche Spiegelung.
   als das Fenster, bleiben die Statuskoepfe am oberen Fensterrand stehen, bis die letzte Zeile des
   Boards vorbei ist, sodass eine lange Spalte ihren Namen nie verliert. Seitliches Scrollen des
   Boards machen sie mit.
+  Beigetragen von [@idevchris](https://github.com/idevchris).
+  ([#53](https://github.com/expertZentrale/redmine_expert_agile/pull/53))
 
 ## [0.7.0] - 2026-10-02
 
@@ -298,6 +315,9 @@ Release-Workflow die Release-Notes. Diese Datei ist die deutsche Spiegelung.
   zusammen mit ihm abgelehnt. Ein Zug in die Swimlane ohne Bearbeiter wird nicht durch
   "Beim Verschieben mir zuweisen" zurueckgenommen. In Swimlanes nach Projekt, Tracker, Status oder
   Autor kann nicht abgelegt werden.
+  Beigetragen von [@idevchris](https://github.com/idevchris).
+  ([#37](https://github.com/expertZentrale/redmine_expert_agile/issues/37),
+  [#51](https://github.com/expertZentrale/redmine_expert_agile/pull/51))
 
 ### Behoben
 
@@ -308,10 +328,16 @@ Release-Workflow die Release-Notes. Diese Datei ist die deutsche Spiegelung.
   markiert, und die Karte springt von dort ohne Anfrage und ohne Meldung zurueck. Erreicht ein
   solcher Zug doch den Server, lehnt dieser ihn ab, samt Statuswechsel. Swimlanes der vier Felder
   oben nehmen die Karte an und schreiben das Feld.
+  Beigetragen von [@idevchris](https://github.com/idevchris).
+  ([#37](https://github.com/expertZentrale/redmine_expert_agile/issues/37),
+  [#51](https://github.com/expertZentrale/redmine_expert_agile/pull/51))
 - **Die Summen der Swimlanes veralteten nach einem Zug.** Die Swimlane-Baender behielten ihre
   Ticket- und Story-Point-Zahlen bis zum naechsten Neuladen. Ein Zug liefert jetzt die Summen
   aller Swimlanes, und eine Karte, deren Swimlane sich als Nebenwirkung des Zugs geaendert hat
   (Uebernehmen auf einem Board nach Bearbeiter), wird in ihre neue Swimlane gesetzt.
+  Beigetragen von [@idevchris](https://github.com/idevchris).
+  ([#37](https://github.com/expertZentrale/redmine_expert_agile/issues/37),
+  [#51](https://github.com/expertZentrale/redmine_expert_agile/pull/51))
 
 ## [0.6.1] - 2026-10-01
 

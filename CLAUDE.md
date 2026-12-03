@@ -138,6 +138,11 @@ docker-compose -f docker-compose.yml --profile test run --build --rm -e PLUGIN=r
 - Trivial docs/CHANGELOG-only tweaks may go straight to `main`. Anything touching Ruby/JS,
   migrations, i18n or behaviour needs a branch + PR.
 - Never rewrite published history.
+- **Credit outside contributors.** When a PR from outside the team adds a feature, a translation
+  or a fix, its CHANGELOG entry credits them after the text with
+  `Contributed by [@login](https://github.com/login).` (DE: `Beigetragen von …`), followed by
+  links to the PR and, if there is one, its issue, so the release notes carry the credit. A merged
+  outside PR without an entry gets one in the next release at the latest.
 
 ## Releases (tag-driven)
 
