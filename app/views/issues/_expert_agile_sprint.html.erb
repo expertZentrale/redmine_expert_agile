@@ -1,0 +1,12 @@
+<%# The sprint in the issue attribute table, read-only; the form's selector
+    is where it changes. A sprint the reader may not see is a HiddenSprint,
+    which names no sprint and has no status. %>
+<div class="attribute expert-agile-sprint">
+  <div class="label"><%= l(:label_expert_agile_sprint) %>:</div>
+  <div class="value">
+    <%= sprint.to_s %>
+    <% if sprint.is_a?(ExpertAgileSprint) %>
+      <span class="expert-agile-sprint-status">(<%= l("label_expert_agile_sprint_status_#{sprint.status_name}") %>)</span>
+    <% end %>
+  </div>
+</div>

@@ -241,6 +241,11 @@ irgendeiner oder keiner) und eine Spalte **Sprint**, die sortiert, gruppiert und
 ![Redmines Ticketliste, gefiltert auf offene Stories im aktiven und im naechsten Sprint, nach der
 Spalte Sprint in Sprint 24 und Sprint 25 gruppiert, mit einer Spalte Story Points](docs/screenshots/de/16-issue-list-sprint.png)
 
+Die **Ticketseite** nennt den Sprint ebenfalls, nur lesend und mit seinem Status, etwa
+*Sprint 24 (Aktiv)*, ueberall dort, wo Sprints eingeschaltet sind und das Projekt Board oder Planer
+nutzt. Einen Sprint, den der Leser nicht sehen darf, zeigt sie wie die Liste als
+*(Sprint nicht verfuegbar)*.
+
 Am Ende einer Iteration verschiebt **Sprint abschliessen** (Sprint-Liste oder Sprint-Lane im
 Planer) die offenen Tickets in den naechsten Sprint, ins Backlog oder in einen neuen Sprint, schliesst
 den Sprint und kann das Ziel zum aktiven Sprint machen — in einem Schritt.
@@ -265,6 +270,11 @@ Ticket ist geplant oder nicht.
 ![Backlog-Planer mit den Reitern Sprints und Versionen: links eine Backlog-Bahn, daneben je eine
 Bahn pro verfuegbarem Sprint, jede mit Ticketzahl, Story-Point-Summe, Zeitraum und Restlaufzeit in
 der Kopfzeile](docs/screenshots/de/03-backlog.png)
+
+**Sprint-Beschreibungen.** *Sprint-Beschreibungen anzeigen* im Optionsfeld setzt die Beschreibung
+jedes Sprints unter den Kopf seiner Bahn, als reinen Text mit seinen Zeilenumbruechen. Die Option
+ist aus, bis sie eingeschaltet wird, und bleibt wie die anderen Optionen erhalten: in der Sitzung
+und in einem gespeicherten Planer.
 
 **Epic-Leiste.** Solange Epics eingeschaltet sind, zeigen die Reiter *Sprints* und *Versionen* die
 offenen Epics des Projekts in einer Leiste neben den Bahnen, jedes mit seiner Farbe und seinem

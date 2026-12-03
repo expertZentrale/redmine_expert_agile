@@ -108,6 +108,16 @@ class ExpertAgileBacklogQueriesControllerTest < Redmine::ControllerTest
     assert_equal 'version', query.reload.container_type
   end
 
+  def test_a_saved_backlog_keeps_its_sprint_descriptions
+    query = backlog!
+    assert_not query.sprint_descriptions?
+
+    put :update, :params => { :id => query.id, :query => { :name => 'Planner' },
+                              :container_type => 'sprint', :sprint_descriptions => '1' }
+
+    assert query.reload.sprint_descriptions?
+  end
+
   def test_destroy_returns_to_the_planner
     query = backlog!
 

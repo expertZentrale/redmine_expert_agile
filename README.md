@@ -222,6 +222,10 @@ and a **Sprint** column that sorts, groups and exports to CSV.
 ![Redmine's issue list filtered to open stories in the active sprint and the next one, grouped by
 the Sprint column into Sprint 24 and Sprint 25, with a Story points column](docs/screenshots/en/16-issue-list-sprint.png)
 
+The **issue page** names the sprint as well, read-only and with its status, for example
+*Sprint 24 (Active)*, wherever sprints are on and the project uses the board or the planner. A
+sprint the reader may not see is shown as *(sprint not available)*, as in the list.
+
 At the end of an iteration, **Complete sprint** (sprint list or the sprint's lane in the planner)
 moves the open issues to the next sprint, the backlog or a new sprint, closes the sprint and can make
 the target the active one — in one step.
@@ -244,6 +248,10 @@ issue sits in the workflow, since an issue is planned or it is not.
 ![Backlog planner with a Sprints and a Versions tab: a Backlog lane on the left and one lane per
 available sprint beside it, each headed by its issue count, story point total, date range and
 days remaining](docs/screenshots/en/03-backlog.png)
+
+**Sprint descriptions.** *Show sprint descriptions* in the options panel puts each sprint's
+description under its lane header, plain text with its line breaks. It is off until switched on,
+and kept like the other options: in the session and in a saved planner.
 
 **Epic panel.** While epics are on, the *Sprints* and *Versions* tabs show the project's open epics
 in a panel beside the lanes, each with its colour and progress. Clicking an epic narrows the
