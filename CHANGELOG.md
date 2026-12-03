@@ -13,6 +13,10 @@ notes from the section matching the pushed tag.
 
 ### Added
 
+- **Sprint boards from the sidebar.** Open sprint boards directly from the project sidebar without
+  losing the current board settings. The viewed sprint is highlighted separately from the active
+  sprint, and editing has its own pencil link. The sidebar's sprint list is now shown to everyone
+  who may view the board, not only to sprint managers, and includes sprints shared with the project.
 - **The sprint on the issue page.** Wherever sprints are on and the project uses the board or the
   planner, an issue's page shows the sprint it is planned into, read-only and with the sprint's
   status, e.g. *Sprint 24 (Active)*. A sprint the reader may not see is shown as *(sprint not

@@ -46,11 +46,10 @@ class ExpertAgileEpicsControllerTest < Redmine::ControllerTest
 
   def test_closed_epics_are_folded_away_until_asked_for
     closed = IssueStatus.where(:is_closed => true).order(:id).first
-    @epic.update_column(:status_id, closed.id)
-    # Diagnostics for a failure seen twice and not reproduced with its seed:
-    # the epic has to be closed in the database before the page is asked.
-    assert @epic.reload.closed?, "epic status #{@epic.status_id} is_closed=#{@epic.status.is_closed.inspect}"
-    assert_not Issue.open.where(:id => @epic.id).exists?, 'Issue.open still finds the closed epic'
+    # Creating child issues can recalculate the epic and bump its lock version.
+    # Reload so update_column uses the current version, and check its return
+    # value so a failed write is reported here rather than as an open epic.
+    assert @epic.reload.update_column(:status_id, closed.id)
 
     get_epics
     assert_select '.ea-epic-title a[href=?]', "/issues/#{@epic.id}", false

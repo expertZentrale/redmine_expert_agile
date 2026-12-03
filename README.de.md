@@ -215,7 +215,15 @@ den Projekteinstellungen verwaltet werden. Ein Projekt fuehrt genau einen aktive
 ![Reiter Sprints in den Projekteinstellungen mit fuenf Sprints samt Status, Start- und Enddatum:
 einer aktiv, einer offen und drei abgeschlossen](docs/screenshots/de/04-sprints.png)
 
-Zum Sprint-Board wird ein Board ueber die Auswahl **Sprint** in seinen Optionen: entweder ein
+Ein Klick auf den Namen unter **Sprints** in der Projekt-Seitenleiste oeffnet das Sprint-Board.
+Die Seitenleiste hebt den angezeigten Sprint hervor; die Kennzeichnung **Aktiv** markiert unabhaengig
+davon den laufenden Sprint. Wer Sprints verwalten darf, kann sie ueber das Stiftsymbol bearbeiten.
+
+Beim Sprintwechsel ueber die Board-Seitenleiste bleiben die aktuellen Filter, Statusspalten,
+Kartenfelder und weiteren Board-Optionen erhalten. Bei einem gespeicherten Board betrifft der
+Wechsel nur die aktuelle Ansicht, ohne die gespeicherten Einstellungen zu aendern.
+
+Alternativ laesst sich das Board ueber die Auswahl **Sprint** in seinen Optionen einschraenken: entweder ein
 bestimmter Sprint oder *Aktiver Sprint (automatisch)*, der dem jeweils laufenden Sprint folgt, sodass
 ein gespeichertes Sprint-Board zu Beginn der naechsten Iteration nicht umgestellt werden muss.
 Spalten, Zaehler und Summen umfassen dann nur die Tickets dieses Sprints. Das funktioniert auch

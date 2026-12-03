@@ -13,6 +13,11 @@ Release-Workflow die Release-Notes. Diese Datei ist die deutsche Spiegelung.
 
 ### Hinzugefuegt
 
+- **Sprint-Boards aus der Seitenleiste.** Sprint-Boards direkt aus der Projekt-Seitenleiste oeffnen,
+  ohne die aktuellen Board-Optionen zu verlieren. Die aktuelle Ansicht und der aktive Sprint werden
+  getrennt markiert. Ein Stiftsymbol oeffnet die Bearbeitung. Die Sprint-Liste der Seitenleiste sehen
+  jetzt alle, die das Board sehen duerfen, nicht nur Sprint-Verwalter, und sie enthaelt auch Sprints,
+  die mit dem Projekt geteilt sind.
 - **Der Sprint auf der Ticketseite.** Wo Sprints eingeschaltet sind und das Projekt Board oder
   Planer nutzt, zeigt die Ticketseite den Sprint, in den das Ticket eingeplant ist, nur lesend und
   mit dem Status des Sprints, etwa *Sprint 24 (Aktiv)*. Einen Sprint, den der Leser nicht sehen

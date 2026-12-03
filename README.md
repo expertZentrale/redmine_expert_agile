@@ -195,12 +195,22 @@ project settings. A project runs one active sprint at a time.
 ![Sprints tab in the project settings listing five sprints with their status, start and due date:
 one active, one open and three closed](docs/screenshots/en/04-sprints.png)
 
-A board becomes a sprint board through the **Sprint** selector in its options panel: pick one
-sprint, or *Active sprint* to follow whichever sprint is running, so a saved sprint board never
-has to be re-pointed when the next iteration starts. Columns, counts and totals then cover only
-that sprint's issues. The same works from a link — `…/expert_agile/board?set_filter=1&sprint_id=41`
-or `sprint_id=active`. Only sprints the project may plan into are accepted; any other id, or
-*Active sprint* while none is running, shows an empty board rather than every issue.
+Click a sprint name in the **Sprints** section of the project sidebar to open its board. The sidebar highlights the sprint being viewed, and an **Active**
+badge marks the running sprint independently. The pencil next to the name opens
+the editor for users who can manage sprints.
+
+Switching sprints from the board sidebar keeps the filters, status columns,
+card fields, and other options currently on screen. On a saved board, the
+switch affects only the current view and does not change the saved settings.
+
+You can also use the **Sprint** selector in the board's options panel: pick one
+sprint, or *Active sprint* to follow whichever sprint is running, so a saved
+sprint board never has to be re-pointed when the next iteration starts.
+Columns, counts and totals then cover only that sprint's issues. The same works
+from a link — `…/expert_agile/board?set_filter=1&sprint_id=41`
+or `sprint_id=active`. Only sprints the project may plan into are accepted; any
+other id, or *Active sprint* while none is running, shows an empty board rather
+than every issue.
 
 ![Board options opened above the sprint board: card fields, appearance settings with the Sprint
 selector set to "Active sprint (follows automatically)", and the status columns with their WIP

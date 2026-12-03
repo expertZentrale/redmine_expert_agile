@@ -130,8 +130,8 @@
     body.append(config.dropParam, dropId === null ? '' : dropId);
     body.append('prev_id', around.prev);
     body.append('next_id', around.next);
-    /* The planner sends itself as it is on screen, saved id included; the
-     * board names its saved query only. */
+    /* Send the on-screen options when they differ from the saved query or
+     * session state, so the move returns counts for the view being used. */
     if (config.stateParams) {
       appendParams(body, config.stateParams, '');
     } else if (config.queryId) {
