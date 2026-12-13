@@ -31,7 +31,7 @@ h3. Permissions
 | expert Agile | View agile charts | Open the charts page |
 | expert Agile | Manage sprints | Create, edit, close and complete sprints |
 | expert Agile Backlog | View backlog | Open the backlog planner, filter it, open a saved backlog |
-| expert Agile Backlog | Manage backlog | Plan issues into sprints, versions and epics, also the sprint field on the issue form |
+| expert Agile Backlog | Manage backlog | Plan issues into sprints, versions and epics, also the sprint field on the issue form and in bulk edit |
 
 Moving a story between epics — on the board or in the planner — sets its parent task, so it also needs Redmine's own *Manage subtasks* permission.
 

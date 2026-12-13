@@ -11,6 +11,8 @@ Release-Workflow die Release-Notes. Diese Datei ist die deutsche Spiegelung.
 
 ## [Unreleased]
 
+## [0.15.0] - 2026-12-13
+
 ### Hinzugefuegt
 
 - **Sprint-Boards aus der Seitenleiste.** Sprint-Boards direkt aus der Projekt-Seitenleiste oeffnen,
@@ -18,15 +20,22 @@ Release-Workflow die Release-Notes. Diese Datei ist die deutsche Spiegelung.
   getrennt markiert. Ein Stiftsymbol oeffnet die Bearbeitung. Die Sprint-Liste der Seitenleiste sehen
   jetzt alle, die das Board sehen duerfen, nicht nur Sprint-Verwalter, und sie enthaelt auch Sprints,
   die mit dem Projekt geteilt sind.
+  Beigetragen von [@ntenev](https://github.com/ntenev).
+  ([#92](https://github.com/expertZentrale/redmine_expert_agile/issues/92),
+  [#94](https://github.com/expertZentrale/redmine_expert_agile/pull/94))
 - **Der Sprint auf der Ticketseite.** Wo Sprints eingeschaltet sind und das Projekt Board oder
   Planer nutzt, zeigt die Ticketseite den Sprint, in den das Ticket eingeplant ist, nur lesend und
   mit dem Status des Sprints, etwa *Sprint 24 (Aktiv)*. Einen Sprint, den der Leser nicht sehen
   darf, zeigt sie wie die Ticketliste als *(Sprint nicht verfuegbar)*. Bisher war der Sprint nur im
   Bearbeitungsformular zu sehen.
+  ([#93](https://github.com/expertZentrale/redmine_expert_agile/issues/93),
+  [#98](https://github.com/expertZentrale/redmine_expert_agile/pull/98))
 - **Sprint-Beschreibungen im Planer.** Das Optionsfeld des Planers hat *Sprint-Beschreibungen
   anzeigen*: Die Beschreibung jedes Sprints steht dann unter dem Kopf seiner Bahn, als reiner Text
   mit seinen Zeilenumbruechen. Standardmaessig aus; bleibt wie die anderen Optionen in der Sitzung
   und in einem gespeicherten Planer erhalten.
+  ([#95](https://github.com/expertZentrale/redmine_expert_agile/issues/95),
+  [#98](https://github.com/expertZentrale/redmine_expert_agile/pull/98))
 - **Der Sprint in der Sammelbearbeitung.** Redmines Formular *Alle ausgewaehlten Tickets
   bearbeiten* hat neben *Story Points* ein Feld *Sprint*: Mehrere Tickets lassen sich so auf einmal
   in einen Sprint einplanen, in einen anderen verschieben oder aus ihrem herausnehmen (*kein*). Es

@@ -11,19 +11,28 @@ notes from the section matching the pushed tag.
 
 ## [Unreleased]
 
+## [0.15.0] - 2026-12-13
+
 ### Added
 
 - **Sprint boards from the sidebar.** Open sprint boards directly from the project sidebar without
   losing the current board settings. The viewed sprint is highlighted separately from the active
   sprint, and editing has its own pencil link. The sidebar's sprint list is now shown to everyone
   who may view the board, not only to sprint managers, and includes sprints shared with the project.
+  Contributed by [@ntenev](https://github.com/ntenev).
+  ([#92](https://github.com/expertZentrale/redmine_expert_agile/issues/92),
+  [#94](https://github.com/expertZentrale/redmine_expert_agile/pull/94))
 - **The sprint on the issue page.** Wherever sprints are on and the project uses the board or the
   planner, an issue's page shows the sprint it is planned into, read-only and with the sprint's
   status, e.g. *Sprint 24 (Active)*. A sprint the reader may not see is shown as *(sprint not
   available)*, as in the issue list. Before, the sprint was only visible on the edit form.
+  ([#93](https://github.com/expertZentrale/redmine_expert_agile/issues/93),
+  [#98](https://github.com/expertZentrale/redmine_expert_agile/pull/98))
 - **Sprint descriptions in the planner.** The planner's options panel has *Show sprint
   descriptions*, which puts each sprint's description under its lane header, as plain text with its
   line breaks. Off by default; kept in the session and in a saved planner like the other options.
+  ([#95](https://github.com/expertZentrale/redmine_expert_agile/issues/95),
+  [#98](https://github.com/expertZentrale/redmine_expert_agile/pull/98))
 - **The sprint in bulk edit.** Redmine's bulk edit form has a *Sprint* field next to *Story
   points*, so several issues can be planned into a sprint, moved to another one or taken out of
   theirs (*none*) in one go. It lists the sprints every selected issue's project can plan into, or
