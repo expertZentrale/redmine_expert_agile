@@ -140,6 +140,12 @@ Ticketformular bietet sie als feste Skala an, direkt neben dem Sprint des Ticket
 ![Ticketformular mit Redmines eigenen Attributfeldern und darunter zwei Feldern des Plugins: ein
 Auswahlfeld Story Points mit dem Wert 2 und ein Auswahlfeld Sprint mit Sprint 24](docs/screenshots/de/05-story-points.png)
 
+Auch Redmines Sammelbearbeitung bietet beide Felder an, mit *(Keine Änderung)* und *kein* wie bei
+Redmines eigenen Feldern: Mehrere Tickets bekommen dieselbe Schaetzung oder werden auf einmal in
+einen Sprint eingeplant, in einen anderen verschoben oder aus ihrem herausgenommen. Die Liste
+enthaelt die Sprints, in die das Projekt jedes ausgewaehlten Tickets einplanen kann, so wie Redmine
+es bei Zielversionen macht.
+
 ### Epics
 
 Epics buendeln Stories wie in Jira, auf Grundlage von Redmines eigenem Unteraufgaben-Baum. In den
@@ -409,7 +415,7 @@ Pro Rolle unter *Administration → Rollen und Rechte* vergeben.
 | expert Agile | Agile-Diagramme ansehen | Diagrammseite oeffnen |
 | expert Agile | Sprints verwalten | Sprints anlegen, bearbeiten und schliessen |
 | expert Agile Backlog | Backlog ansehen | Backlog-Planer oeffnen |
-| expert Agile Backlog | Backlog verwalten | Tickets Sprints, Versionen und Epics zuordnen, auch das Sprintfeld im Ticketformular |
+| expert Agile Backlog | Backlog verwalten | Tickets Sprints, Versionen und Epics zuordnen, auch das Sprintfeld im Ticketformular und in der Sammelbearbeitung |
 
 ## Entwicklung
 

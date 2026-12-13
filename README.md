@@ -125,6 +125,11 @@ fixed scale on the issue form next to the sprint the issue belongs to.
 ![Issue form showing Redmine's own attribute fields above two fields added by the plugin: a Story
 points dropdown set to 2 and a Sprint dropdown set to Sprint 24](docs/screenshots/en/05-story-points.png)
 
+Redmine's bulk edit form offers both fields as well, with *(no change)* and *none* like core's
+own: several issues get the same estimate, or are planned into a sprint, moved to another one or
+taken out of theirs in one go. The sprint list holds the sprints every selected issue's project
+can plan into, as core does with target versions.
+
 ### Epics
 
 Epics group stories the way Jira does, on top of Redmine's own subtask tree. Pick the epic
@@ -377,7 +382,7 @@ Granted per role under *Administration → Roles and permissions*.
 | expert Agile | View agile charts | Open the charts page |
 | expert Agile | Manage sprints | Create, edit and close sprints |
 | expert Agile Backlog | View backlog | Open the backlog planner |
-| expert Agile Backlog | Manage backlog | Plan issues into sprints, versions and epics, also the sprint field on the issue form |
+| expert Agile Backlog | Manage backlog | Plan issues into sprints, versions and epics, also the sprint field on the issue form and in bulk edit |
 
 ## Development
 
