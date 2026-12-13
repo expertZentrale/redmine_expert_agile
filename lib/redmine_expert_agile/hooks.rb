@@ -107,16 +107,66 @@ module RedmineExpertAgile
                                           :locals => { :project => project })
     end
 
-    # Story points in the bulk edit form.
+    # Story points and the sprint in the bulk edit form.
+    #
+    # Core redraws the form when another target project is picked; the values
+    # chosen so far come back in @issue_params and stay selected, as core's
+    # own fields do.
     def view_issues_bulk_edit_details_bottom(context = {})
       issues = Array(context[:issues])
-      return '' unless RedmineExpertAgile.use_story_points?
-      return '' unless issues.any? { |issue| issue.story_points_available? }
-
-      context[:hook_caller].send(:render, :partial => 'issues/expert_agile_story_points_bulk_edit')
+      view = context[:hook_caller]
+      chosen = bulk_edit_agile_params(view)
+      out = ''.html_safe
+      if RedmineExpertAgile.use_story_points? && issues.any? { |issue| issue.story_points_available? }
+        out << view.send(:render, :partial => 'issues/expert_agile_story_points_bulk_edit',
+                                  :locals => { :selected => chosen['story_points'] })
+      end
+      sprints = bulk_edit_sprints(issues, view)
+      if sprints
+        out << view.send(:render, :partial => 'issues/expert_agile_sprint_bulk_edit',
+                                  :locals => { :sprints => sprints, :selected => chosen['sprint_id'] })
+      end
+      out
     end
 
     private
+
+    # The agile part of the bulk edit form's last submission, as a plain hash
+    # with string keys; empty on the first render.
+    def bulk_edit_agile_params(view)
+      params = view.instance_variable_get(:@issue_params)
+      agile = params.respond_to?(:key?) ? params[:expert_agile_data_attributes] : nil
+      agile = agile.to_unsafe_h if agile.respond_to?(:to_unsafe_h)
+      agile.is_a?(Hash) ? agile.stringify_keys : {}
+    end
+
+    # The sprints the bulk edit form offers: those every target project may
+    # plan into — the project picked in the form, else the selected issues'
+    # own — the way core narrows the target versions. Nil where the field has
+    # no place, by the same rules as the issue form's selector: sprints off,
+    # a project without the board module, or no right to plan in one of them
+    # (the issue would drop the value). Also nil when the agile fields are not
+    # editable on every issue. With no sprint in common the field is still
+    # offered while one of the issues is in a sprint, as "none" takes it out.
+    def bulk_edit_sprints(issues, view)
+      return nil unless RedmineExpertAgile.sprints_on?
+
+      safe = view.instance_variable_get(:@safe_attributes)
+      return nil if safe && !safe.include?('expert_agile_data_attributes')
+
+      target = view.instance_variable_get(:@target_project)
+      projects = target ? [target] : issues.map(&:project).compact.uniq
+      return nil if projects.empty?
+      return nil unless projects.all? { |project| project.module_enabled?(:expert_agile) }
+      # Issue#expert_agile_sprint_editable_by? asks the same for each issue.
+      return nil unless projects.all? { |project| User.current.allowed_to?(:manage_expert_agile_backlog, project) }
+
+      sprints = projects.map { |project| project.shared_expert_agile_sprints.available.sorted.to_a }.reduce(:&)
+      return sprints if sprints.any?
+      return sprints if ExpertAgileData.where(:issue_id => issues.map(&:id)).where.not(:sprint_id => nil).exists?
+
+      nil
+    end
 
     # A sprint shared with the issue's project is offered on that issue's form,
     # so its name is no secret to the reader; any other is named only when its

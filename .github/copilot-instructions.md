@@ -178,6 +178,11 @@ of the release commit:
   The issue page's read-only sprint row (`Hooks#shown_sprint`) needs `sprints_on?` like the form's selector
   and `IssueQueryPatch.sprints_offered?` like the list's sprint column, and names a sprint only through
   `nameable_sprint`, else `SprintQueryColumn::HiddenSprint`'s neutral label.
+  Core's bulk edit form gets story points and the sprint from `view_issues_bulk_edit_details_bottom`; the
+  sprint list (`Hooks#bulk_edit_sprints`) is the intersection over the target projects (`@target_project`,
+  else the issues' own) under the form selector's conditions, and the chosen values come back from
+  `@issue_params` when core redraws the form. `IssuesControllerPatch.parse_agile_fields` treats each agile
+  field on its own (blank = untouched and dropped, `'none'` = cleared), so one never wipes the other.
   The issue list's sprint filter (`expert_agile_sprint_id`, `active` resolved at query time) and
   column (`SprintQueryColumn`) come from `IssueQueryPatch`, and so does the epic filter
   (`expert_agile_epic_id`, while epics are on): everything below the chosen epics via the nested set,

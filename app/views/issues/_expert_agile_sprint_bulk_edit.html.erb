@@ -1,0 +1,15 @@
+<%# The sprint in the bulk edit form.
+    Follows Redmine's bulk edit convention, as the target version does: blank
+    leaves the sprint untouched, "none" takes the issues out of theirs.
+    IssuesControllerPatch translates 'none' to no sprint. Which sprints, and
+    whether the field shows at all, is Hooks#bulk_edit_sprints. %>
+<p>
+  <label for="issue_expert_agile_data_attributes_sprint_id">
+    <%= l(:label_expert_agile_sprint) %>
+  </label>
+  <%= select_tag 'issue[expert_agile_data_attributes][sprint_id]',
+                 options_for_select([[l(:label_no_change_option), ''],
+                                     [l(:label_none), 'none']] + sprints.map { |s| [s.name, s.id.to_s] },
+                                    selected.to_s.presence),
+                 :id => 'issue_expert_agile_data_attributes_sprint_id' %>
+</p>

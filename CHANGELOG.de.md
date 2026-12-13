@@ -27,9 +27,21 @@ Release-Workflow die Release-Notes. Diese Datei ist die deutsche Spiegelung.
   anzeigen*: Die Beschreibung jedes Sprints steht dann unter dem Kopf seiner Bahn, als reiner Text
   mit seinen Zeilenumbruechen. Standardmaessig aus; bleibt wie die anderen Optionen in der Sitzung
   und in einem gespeicherten Planer erhalten.
+- **Der Sprint in der Sammelbearbeitung.** Redmines Formular *Alle ausgewaehlten Tickets
+  bearbeiten* hat neben *Story Points* ein Feld *Sprint*: Mehrere Tickets lassen sich so auf einmal
+  in einen Sprint einplanen, in einen anderen verschieben oder aus ihrem herausnehmen (*kein*). Es
+  listet die Sprints, in die das Projekt jedes ausgewaehlten Tickets einplanen kann, oder die des
+  Zielprojekts, wenn die Tickets auch verschoben werden, und erscheint unter denselben Bedingungen
+  wie das Sprintfeld im Ticketformular: Sprints eingeschaltet und in jedem dieser Projekte das
+  Board-Modul und das Recht *Backlog verwalten*. Die Aenderung steht wie eine aus dem
+  Ticketformular in der Ticket-Historie.
+  ([#100](https://github.com/expertZentrale/redmine_expert_agile/issues/100))
 
 ### Behoben
 
+- **Die Sammelbearbeitung vergass die gewaehlten Story Points.** Die Wahl eines anderen
+  Zielprojekts zeichnet Redmines Sammelbearbeitung neu, und das Feld Story Points sprang auf
+  *(Keine Änderung)* zurueck. Es behaelt den Wert jetzt, wie Redmines eigene Felder.
 - **Eine Sprint-Aenderung zeigte eine fehlende Uebersetzung.** Ticket-Historie und
   Benachrichtigungsmail nannten das Feld *Translation missing: de.field_expert_agile_sprint* statt
   *Sprint*. Die Bezeichnung gibt es jetzt in allen acht Sprachen.

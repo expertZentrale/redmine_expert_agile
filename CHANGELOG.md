@@ -24,9 +24,19 @@ notes from the section matching the pushed tag.
 - **Sprint descriptions in the planner.** The planner's options panel has *Show sprint
   descriptions*, which puts each sprint's description under its lane header, as plain text with its
   line breaks. Off by default; kept in the session and in a saved planner like the other options.
+- **The sprint in bulk edit.** Redmine's bulk edit form has a *Sprint* field next to *Story
+  points*, so several issues can be planned into a sprint, moved to another one or taken out of
+  theirs (*none*) in one go. It lists the sprints every selected issue's project can plan into, or
+  the target project's when the issues are moved too, and appears under the same conditions as the
+  sprint field on the issue form: sprints on, and in each of those projects the board module and
+  the *Manage backlog* permission. The change is journaled like one made on the issue form.
+  ([#100](https://github.com/expertZentrale/redmine_expert_agile/issues/100))
 
 ### Fixed
 
+- **Bulk edit forgot the chosen story points.** Picking another target project redraws Redmine's
+  bulk edit form, and the story points field went back to *(no change)*. It now keeps the value,
+  as core's own fields do.
 - **A sprint change showed a missing translation.** The issue history and the notification email
   named the field *Translation missing: en.field_expert_agile_sprint* instead of *Sprint*. The
   label is now there in all eight languages.
