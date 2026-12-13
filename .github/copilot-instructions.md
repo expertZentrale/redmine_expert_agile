@@ -113,6 +113,12 @@ of the release commit:
   `RedmineExpertAgile::BoardPositions` rebalances when the gap shrinks.
 - `ExpertAgileQuery < Query` (STI); board settings live in the serialized `options` column.
   `ExpertAgileChartsQuery` stores `date_from`/`date_to` explicitly — never parse generated SQL.
+- The sidebar's sprint links (`expert_agile_common/_sidebar`, every viewer of the board, the project's
+  `shared_expert_agile_sprints`) carry the board on screen with only `sprint_id` changed
+  (`expert_agile_board_state_params`) when on the board, and `sprint_id` alone from the planner or
+  charts: `retrieve_board_query` then switches the sprint on top of the restored session state, or as a
+  request-only override of the saved board the session points at, whose moves then send `stateParams`.
+  The running sprint's link keeps `active` while the board follows it.
 - Charts replay history with **one** `journal_details` query projected in a single pass,
   `Rails.cache`d on a scope fingerprint. Chart.js and the Coloris colour picker are vendored
   under `assets/`, unmodified (the Coloris CSS only gains a licence header).

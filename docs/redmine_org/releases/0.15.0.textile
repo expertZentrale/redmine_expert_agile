@@ -1,0 +1,19 @@
+h3. redmine_expert_agile 0.15.0 — 2026-12-13
+
+Sprints reach more of Redmine: the sidebar, the issue page and the bulk edit form.
+
+h4. Added
+
+* *Sprint boards from the sidebar.* The sidebar's sprints open their board directly, keeping the current board settings. The sprint on screen is highlighted apart from the active one, and editing a sprint has its own pencil link. The list is now shown to everyone who may view the board, not only to sprint managers, and includes sprints shared with the project. Contributed by "ntenev":https://github.com/ntenev.
+* *The sprint on the issue page.* Wherever sprints are on and the project uses the board or the planner, an issue's page shows the sprint it is planned into, read-only and with the sprint's status, e.g. _Sprint 24 (Active)_. A sprint the reader may not see shows as _(sprint not available)_, as in the issue list.
+* *Sprint descriptions in the planner.* _Show sprint descriptions_ in the planner's options puts each sprint's description under its lane header, as plain text with its line breaks. Off by default.
+* *The sprint in bulk edit.* Redmine's bulk edit form has a _Sprint_ field next to _Story points_: plan several issues into a sprint, move them to another one, or take them out of theirs (_none_) in one go. It lists the sprints every selected issue's project can plan into, and shows under the same conditions as the sprint field on the issue form, including the _Manage backlog_ permission. The change is recorded in each issue's history.
+
+h4. Fixed
+
+* *Bulk edit keeps the chosen story points.* Picking another target project redraws Redmine's bulk edit form; the story points field used to fall back to _(no change)_.
+* *A sprint change showed a missing translation* in the issue history and in notification emails. The label is now there in all eight languages. Contributed by "ntenev":https://github.com/ntenev.
+
+h4. Upgrade notes
+
+No migrations, no new settings and no new permissions. Replace the plugin directory and restart. The sidebar's sprint list is now visible to every user who may view the agile board, not only to users who may manage sprints.

@@ -215,6 +215,12 @@ serialized `options` column: `board_statuses`, `wip_limits` (`{status_id => [min
 `color_base`, `swimlane_field`, `card_columns`, `board_type`, `totals`. `ExpertAgileChartsQuery`
 stores `date_from`/`date_to` as explicit options — never recover a date range by parsing
 generated SQL.
+The sidebar's sprint links (`expert_agile_common/_sidebar`, every viewer of the board, the project's
+`shared_expert_agile_sprints`) carry the board on screen with only `sprint_id` changed
+(`expert_agile_board_state_params`) when on the board, and `sprint_id` alone from the planner or
+charts: `retrieve_board_query` then switches the sprint on top of the restored session state, or as a
+request-only override of the saved board the session points at, whose moves then send `stateParams`.
+The running sprint's link keeps `active` while the board follows it.
 
 ### Charts (`lib/redmine_expert_agile/charts/`)
 History is reconstructed by **one** query over `journal_details`, projected in a single pass into
