@@ -42,7 +42,9 @@ class ExpertAgileColor < ExpertAgileApplicationRecord
   # How much of the colour goes into the background behind a card's text, and
   # behind a swimlane's band. Low on purpose: however dark the pick, the tint
   # stays pale enough for the card's dark text to read. The accent itself only
-  # ever colours a border, never the ground text sits on.
+  # ever colours a border, never the ground text sits on. expert_agile.css
+  # repeats both shares to mix the colour into a dark theme's surface instead
+  # of white; change them together.
   CARD_TINT = 0.07
   LANE_TINT = 0.09
 

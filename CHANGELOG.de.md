@@ -11,6 +11,19 @@ Release-Workflow die Release-Notes. Diese Datei ist die deutsche Spiegelung.
 
 ## [Unreleased]
 
+### Behoben
+
+- **Das Board folgt dunklen Themes.** Mit einem dunklen Theme unter Redmine 7 blieben Board,
+  Backlog-Planer und Epic-Seiten weiss, und Spaltennamen und Epic-Badges waren in der hellen Schrift
+  des Themes auf hellen Spaltenkoepfen nicht zu lesen. Flaechen, Schrift und Raender nehmen jetzt
+  Redmines Open-Color-Variablen (`--oc-white`, `--oc-gray-*`), die dunkle Themes umdefinieren, und
+  gefaerbte Karten, Swimlanes, Ablageziele und WIP-Warnungen mischen ihren Farbton in die Flaeche
+  des Themes. Mit einem hellen Theme sieht das Board aus wie bisher, die Grautoene sind jetzt die
+  von Redmine; Redmine 5.x und 6.x, die solche Variablen nicht haben, behalten die bisherigen
+  Farben. Ein Theme, das Redmine nur ueber Selektoren umfaerbt, behaelt ein helles Board, jetzt mit
+  lesbarer Schrift.
+  ([#103](https://github.com/expertZentrale/redmine_expert_agile/issues/103))
+
 ## [0.15.0] - 2026-12-13
 
 ### Hinzugefuegt
