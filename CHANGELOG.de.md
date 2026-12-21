@@ -11,6 +11,8 @@ Release-Workflow die Release-Notes. Diese Datei ist die deutsche Spiegelung.
 
 ## [Unreleased]
 
+## [0.15.1] - 2026-12-21
+
 ### Behoben
 
 - **Das Board folgt dunklen Themes.** Mit einem dunklen Theme unter Redmine 7 blieben Board,

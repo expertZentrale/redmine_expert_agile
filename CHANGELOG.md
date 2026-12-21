@@ -11,6 +11,8 @@ notes from the section matching the pushed tag.
 
 ## [Unreleased]
 
+## [0.15.1] - 2026-12-21
+
 ### Fixed
 
 - **The board follows dark themes.** Under a dark theme on Redmine 7 the board, the backlog
