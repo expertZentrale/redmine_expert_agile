@@ -320,7 +320,8 @@ palette swatches](docs/screenshots/en/09-card-colors.png)
 from core's Open Color variables (`--oc-white`, `--oc-gray-0` … `--oc-gray-9`), as Redmine's own
 pages do, so a theme that redefines them for a dark look or a dark mode gets a dark board as well.
 A theme that restyles Redmine's pages by selector alone, without those variables, leaves the board
-light. Redmine 5.x and 6.x have no such variables; there the board keeps its own light colours.
+light, with dark text so it stays readable. Redmine 5.x and 6.x have no such variables; there the
+board keeps its own light colours and dark text.
 
 ### Configuration
 

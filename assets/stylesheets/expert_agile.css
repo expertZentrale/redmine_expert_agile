@@ -24,9 +24,10 @@
  * themselves, so both come from one source: light text on dark cards under a
  * theme that redefines them, dark text on the light board under a theme that
  * restyles Redmine by selector alone (its own light text would vanish on the
- * light headers). Without the variables, before Redmine 7.0, the declaration
- * drops out and the text inherits as before. */
-.ea-board, .ea-backlog, .ea-epic-panel, .ea-epic-block { color: var(--oc-gray-9); }
+ * light headers). Before Redmine 7.0 there are no variables and the surfaces
+ * fall back to their light colours, so the text falls back to dark as well:
+ * #333 is core's body text there, which keeps the default look unchanged. */
+.ea-board, .ea-backlog, .ea-epic-panel, .ea-epic-block { color: var(--oc-gray-9, #333); }
 
 .ea-board {
   overflow-x: auto;

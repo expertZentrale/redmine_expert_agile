@@ -349,8 +349,9 @@ achtzehn Palettenfarben](docs/screenshots/de/09-card-colors.png)
 Open-Color-Variablen von Redmine (`--oc-white`, `--oc-gray-0` … `--oc-gray-9`), wie Redmines
 eigene Seiten. Ein Theme, das sie fuer ein dunkles Aussehen oder einen Dunkelmodus umdefiniert,
 bekommt damit auch ein dunkles Board. Ein Theme, das Redmines Seiten nur ueber Selektoren umfaerbt,
-ohne diese Variablen, laesst das Board hell. Redmine 5.x und 6.x haben solche Variablen nicht; dort
-behaelt das Board seine eigenen hellen Farben.
+ohne diese Variablen, laesst das Board hell, mit dunkler Schrift, damit es lesbar bleibt. Redmine 5.x
+und 6.x haben solche Variablen nicht; dort behaelt das Board seine eigenen hellen Farben und dunkle
+Schrift.
 
 ### Konfiguration
 
