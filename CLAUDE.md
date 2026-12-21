@@ -82,6 +82,14 @@ it) / `CHANGELOG.de.md` (DE).
   (`<script type="application/json" id="ea-...">`) read by a static asset. The board must work
   under `script-src 'self'`. An island is written as `json_escape(... .to_json).html_safe`, so a
   subject containing `</script>` cannot end it, whatever `escape_html_entities_in_json` says.
+- **Colours follow the theme.** A background, text colour or neutral border reads core's Open Color
+  variables with the old colour as fallback (`var(--oc-white, #fff)`, `--oc-gray-0..9`;
+  open-color.css exists from Redmine 7.0, so 5.x/6.x get the fallback), and a pale state tint is
+  its accent mixed into the surface (`color-mix(in srgb, #4fa35d 11%, var(--oc-white, #fff))`).
+  Never a bare light literal for a surface or a dark one for text: dark themes redefine the
+  variables, and a literal stays light under them (#103). Saturated accents may stay literal. The
+  header of `expert_agile.css` lists the role of each step; the issue tree and epic picker
+  stylesheets draw from `currentColor` instead.
 - **Add the next migration number when changing schema; never edit a shipped migration.**
 - **Plain `def ... end`** — Redmine 5.x still runs on Ruby 2.7, where endless method definitions
   are a syntax error.

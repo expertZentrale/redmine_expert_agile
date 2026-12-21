@@ -45,6 +45,14 @@ Redmine checkout — no Gemfile or `rake` at the repo root. Redmine comes from a
 8. **No inline `<script>`.** Views render markup only; pass data via a JSON island read by a
    static asset. Must work under `script-src 'self'`. Write an island as
    `json_escape(... .to_json).html_safe`, so a subject containing `</script>` cannot end it.
+8b. **Colours follow the theme.** A background, text colour or neutral border reads core's Open
+    Color variables with the old colour as fallback (`var(--oc-white, #fff)`, `--oc-gray-0..9`;
+    open-color.css exists from Redmine 7.0, so 5.x/6.x get the fallback), and a pale state tint is
+    its accent mixed into the surface (`color-mix(in srgb, #4fa35d 11%, var(--oc-white, #fff))`).
+    Never a bare light literal for a surface or a dark one for text: dark themes redefine the
+    variables, and a literal stays light under them (#103). Saturated accents may stay literal.
+    The header of `expert_agile.css` lists the role of each step; the issue tree and epic picker
+    stylesheets draw from `currentColor` instead.
 9. **Add the next migration number; never edit a shipped migration.** Pin
    `ActiveRecord::Migration[6.1]`.
 10. **Plain `def ... end`** — Redmine 5.x runs on Ruby 2.7, where endless methods are a syntax

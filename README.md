@@ -307,13 +307,21 @@ ratio — from what an issue is, never one issue at a time. The mapping is admin
 
 Each colour is picked with a [Coloris](https://coloris.js.org/) picker: a colour area, a hue
 slider and a hex field, with the plugin's 18 palette shades offered as swatches. Any colour works.
-A card shows it as its left border and a pale tint of it as its background, and the tint stays
-light enough to read the card's text on whatever was picked. Anything without a colour of its own
-(assignees, and trackers or statuses nobody has coloured yet) still gets a stable palette shade.
+A card shows it as its left border and a faint tint of it as its background, which keeps the
+card's text readable on whatever was picked: pale on a light theme, dark on a dark one. Anything
+without a colour of its own (assignees, and trackers or statuses nobody has coloured yet) still
+gets a stable palette shade.
 
 ![Card colours administration screen, Status tab: each status beside a hex field showing its
 colour, with the picker open on In Progress — colour area, hue slider, the hex value and eighteen
 palette swatches](docs/screenshots/en/09-card-colors.png)
+
+**Dark themes.** On Redmine 7 the board, the backlog planner and the epic pages take their colours
+from core's Open Color variables (`--oc-white`, `--oc-gray-0` … `--oc-gray-9`), as Redmine's own
+pages do, so a theme that redefines them for a dark look or a dark mode gets a dark board as well.
+A theme that restyles Redmine's pages by selector alone, without those variables, leaves the board
+light, with dark text so it stays readable. Redmine 5.x and 6.x have no such variables; there the
+board keeps its own light colours and dark text.
 
 ### Configuration
 

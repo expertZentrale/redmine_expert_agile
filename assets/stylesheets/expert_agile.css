@@ -1,7 +1,33 @@
 /* Agile board styles.
  *
  * Loaded only on the plugin's own pages, not from a global layout hook.
+ *
+ * Colours follow the theme. Surfaces, text and neutral lines read core's Open
+ * Color variables (open-color.css, Redmine 7.0 and later), which a dark theme
+ * redefines; the plugin's own colour is the fallback where core has none, so
+ * older Redmine versions look as before. The steps keep the roles core gives
+ * them: --oc-white for cards and other raised surfaces, --oc-gray-0..2 for
+ * cells, headers and pills, --oc-gray-3..5 for borders, --oc-gray-6..9 for
+ * text from muted to strong, and blue-9 / green-9 for the text of a coloured
+ * pill. A pale state colour (drop targets, WIP limits, the selected card,
+ * pills) is its accent mixed into --oc-white: the same pale tint as before on
+ * a light theme, a dark one on a dark theme, whichever hue steps the theme
+ * defines; a browser without color-mix() shows the state without the tint.
+ * Saturated accents (rings, progress fills, the overdue and WIP borders, the
+ * selected switch) stay literal: they read on light and dark ground alike.
+ * There is no color-scheme or prefers-color-scheme here on purpose: whether
+ * the page is dark is the theme's choice, and the board follows it rather
+ * than the visitor's system setting.
  */
+
+/* The text on the plugin's surfaces reads the same variables as the surfaces
+ * themselves, so both come from one source: light text on dark cards under a
+ * theme that redefines them, dark text on the light board under a theme that
+ * restyles Redmine by selector alone (its own light text would vanish on the
+ * light headers). Before Redmine 7.0 there are no variables and the surfaces
+ * fall back to their light colours, so the text falls back to dark as well:
+ * #333 is core's body text there, which keeps the default look unchanged. */
+.ea-board, .ea-backlog, .ea-epic-panel, .ea-epic-block { color: var(--oc-gray-9, #333); }
 
 .ea-board {
   overflow-x: auto;
@@ -24,7 +50,7 @@
   position: fixed;
   z-index: 20;
   overflow: hidden;
-  background: #fff;
+  background: var(--oc-white, #fff);
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
 }
 
@@ -42,8 +68,8 @@
 }
 
 .ea-column-header {
-  background: #eef1f5;
-  border: 1px solid #d3d9e0;
+  background: var(--oc-gray-1, #eef1f5);
+  border: 1px solid var(--oc-gray-4, #d3d9e0);
   border-bottom-width: 3px;
   border-radius: 4px 4px 0 0;
   padding: 6px 8px;
@@ -63,9 +89,9 @@
   min-width: 18px;
   padding: 0 6px;
   border-radius: 9px;
-  background: #ffffff;
-  border: 1px solid #cdd4dc;
-  color: #444;
+  background: var(--oc-white, #ffffff);
+  border: 1px solid var(--oc-gray-4, #cdd4dc);
+  color: var(--oc-gray-7, #444);
   font-weight: 600;
   font-size: 0.8em;
   text-align: center;
@@ -75,21 +101,21 @@
   float: right;
   font-weight: normal;
   font-size: 0.8em;
-  color: #7a828c;
+  color: var(--oc-gray-6, #7a828c);
 }
 
 /* WIP limits are advisory: they colour the header, they never block a move. */
-.ea-column-header.ea-wip-over { background: #fdecec; border-color: #e2a6a6; }
-.ea-column-header.ea-wip-over .ea-column-count { background: #f6c9c9; border-color: #e2a6a6; }
-.ea-column-header.ea-wip-under { background: #fffaea; border-color: #e3d59b; }
+.ea-column-header.ea-wip-over { background: color-mix(in srgb, #cc3b3b 10%, var(--oc-white, #fff)); border-color: #e2a6a6; }
+.ea-column-header.ea-wip-over .ea-column-count { background: color-mix(in srgb, #cc3b3b 28%, var(--oc-white, #fff)); border-color: #e2a6a6; }
+.ea-column-header.ea-wip-under { background: color-mix(in srgb, #dcb800 9%, var(--oc-white, #fff)); border-color: #e3d59b; }
 
 
 .ea-cell {
-  border: 1px solid #dfe3e8;
+  border: 1px solid var(--oc-gray-3, #dfe3e8);
   border-top: none;
   vertical-align: top;
   padding: 6px;
-  background: #f7f8fa;
+  background: var(--oc-gray-0, #f7f8fa);
   border-radius: 0 0 4px 4px;
   box-sizing: border-box;
 }
@@ -103,7 +129,7 @@
   max-width: 300px;
 }
 
-.ea-cell.ea-cell-hover { background: #e8f0fb; box-shadow: inset 0 0 0 2px #9dbde8; }
+.ea-cell.ea-cell-hover { background: color-mix(in srgb, #3d7ec4 13%, var(--oc-white, #fff)); box-shadow: inset 0 0 0 2px #9dbde8; }
 
 .ea-cell-issues { min-height: 60px; }
 
@@ -112,31 +138,31 @@
  * telling red from green; it is laid over the header's own status colour
  * rather than replacing it, so the column stays recognisable. */
 .ea-drag-active .ea-cell.ea-drop-allowed {
-  background: #eef8ef;
+  background: color-mix(in srgb, #4fa35d 11%, var(--oc-white, #fff));
   box-shadow: inset 0 0 0 2px #8cc896;
 }
 .ea-drag-active .ea-cell.ea-drop-allowed.ea-cell-hover {
-  background: #dcf1df;
+  background: color-mix(in srgb, #4fa35d 22%, var(--oc-white, #fff));
   box-shadow: inset 0 0 0 3px #4fa35d;
 }
-.ea-drag-active .ea-cell.ea-drop-origin { background: #f7f8fa; box-shadow: inset 0 0 0 2px #c6ccd4; }
+.ea-drag-active .ea-cell.ea-drop-origin { background: var(--oc-gray-0, #f7f8fa); box-shadow: inset 0 0 0 2px var(--oc-gray-4, #c6ccd4); }
 .ea-drag-active .ea-cell.ea-drop-blocked,
 .ea-drag-active .ea-column-header.ea-drop-blocked {
   background-image: repeating-linear-gradient(135deg, rgba(190, 70, 70, 0.10) 0 8px, transparent 8px 16px);
   cursor: not-allowed;
 }
-.ea-drag-active .ea-cell.ea-drop-blocked { background-color: #f4eeee; }
+.ea-drag-active .ea-cell.ea-drop-blocked { background-color: color-mix(in srgb, #cc3b3b 6%, var(--oc-gray-0, #f7f8fa)); }
 .ea-drag-active .ea-cell.ea-drop-blocked .ea-card { opacity: 0.55; cursor: not-allowed; }
 .ea-drag-active .ea-column-header.ea-drop-blocked { opacity: 0.6; }
 .ea-drag-active .ea-column-header.ea-drop-allowed { box-shadow: inset 0 -3px 0 #4fa35d; }
-.ea-drag-active .ea-column-header.ea-drop-origin { box-shadow: inset 0 -3px 0 #9aa3ad; }
+.ea-drag-active .ea-column-header.ea-drop-origin { box-shadow: inset 0 -3px 0 var(--oc-gray-5, #9aa3ad); }
 
 /* --- Cards --------------------------------------------------------------- */
 
 .ea-card {
-  background: #fff;
-  border: 1px solid #dcdfe4;
-  border-left: 4px solid #b9bec6;
+  background: var(--oc-white, #fff);
+  border: 1px solid var(--oc-gray-3, #dcdfe4);
+  border-left: 4px solid var(--oc-gray-5, #b9bec6);
   border-radius: 4px;
   padding: 7px 9px;
   margin-bottom: 6px;
@@ -150,7 +176,7 @@
   word-break: break-word;
 }
 
-.ea-card:hover { box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12); border-color: #c6cbd2; }
+.ea-card:hover { box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12); border-color: var(--oc-gray-4, #c6cbd2); }
 .ea-card.ea-dragging { opacity: 0.45; }
 .ea-card.ea-card-closed { opacity: 0.6; }
 .ea-card.ea-card-overdue { border-left-color: #cc3b3b; }
@@ -162,10 +188,10 @@
   gap: 6px;
   margin-bottom: 3px;
   font-size: 11px;
-  color: #6b727c;
+  color: var(--oc-gray-7, #6b727c);
 }
 
-.ea-card-id a { color: #6b727c; font-weight: 600; text-decoration: none; }
+.ea-card-id a { color: var(--oc-gray-7, #6b727c); font-weight: 600; text-decoration: none; }
 .ea-card-id a:hover { text-decoration: underline; }
 
 /* The context menu's actions link, for a keyboard and a touch screen. Quiet
@@ -173,12 +199,12 @@
  * always shows. */
 .ea-card-header .icon-actions {
   flex: none;
-  color: #6b727c;
+  color: var(--oc-gray-7, #6b727c);
   opacity: 0.5;
 }
 .ea-card:hover .ea-card-header .icon-actions,
 .ea-card-header .icon-actions:focus-visible { opacity: 1; }
-.ea-card-header .icon-actions:hover { color: #1f2328; }
+.ea-card-header .icon-actions:hover { color: var(--oc-gray-9, #1f2328); }
 .ea-card-header .icon-actions .icon-svg { stroke: currentColor; }
 @media (hover: none) {
   .ea-card-header .icon-actions { opacity: 1; }
@@ -191,24 +217,24 @@
  * ringed instead. The overrides need !important to outrank Redmine's. */
 .ea-card.context-menu-selection,
 .ea-card.context-menu-selection:hover {
-  background-color: #e8f0fb !important;
+  background-color: color-mix(in srgb, #3d7ec4 13%, var(--oc-white, #fff)) !important;
   color: inherit !important;
   box-shadow: 0 0 0 2px #507aaa;
 }
 .ea-card.context-menu-selection a { color: inherit !important; }
 .ea-card.context-menu-selection .ea-card-id a,
 .ea-card.context-menu-selection .ea-card-story a,
-.ea-card.context-menu-selection .ea-card-header .icon-actions { color: #6b727c !important; }
-.ea-card.context-menu-selection .ea-card-subject a { color: #1f2328 !important; }
-.ea-card.context-menu-selection .ea-subtask-closed a { color: #8a8f98 !important; }
+.ea-card.context-menu-selection .ea-card-header .icon-actions { color: var(--oc-gray-7, #6b727c) !important; }
+.ea-card.context-menu-selection .ea-card-subject a { color: var(--oc-gray-9, #1f2328) !important; }
+.ea-card.context-menu-selection .ea-subtask-closed a { color: var(--oc-gray-6, #8a8f98) !important; }
 .ea-card.context-menu-selection svg.icon-svg { stroke: currentColor !important; }
 
 .ea-card-tracker {
   margin-left: auto;
   padding: 0 6px;
   border-radius: 9px;
-  background: #eef1f5;
-  color: #5a616b;
+  background: var(--oc-gray-1, #eef1f5);
+  color: var(--oc-gray-7, #5a616b);
   font-size: 10px;
   text-transform: uppercase;
   letter-spacing: 0.03em;
@@ -226,7 +252,7 @@
   padding: 0 6px;
   border-left: 3px solid var(--ea-accent, #8a8f98);
   border-radius: 3px;
-  background: var(--ea-tint, #f1f2f4);
+  background: var(--ea-tint, var(--oc-gray-1, #f1f2f4));
   font-size: 0.85em;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -237,7 +263,7 @@
 .ea-card-epic a:hover { text-decoration: underline; }
 
 .ea-card-subject a {
-  color: #1f2328;
+  color: var(--oc-gray-9, #1f2328);
   text-decoration: none;
   font-weight: 500;
   /* Three lines is enough to identify an issue; the tooltip has the rest. */
@@ -255,7 +281,7 @@
   align-items: center;
   gap: 5px;
   font-size: 11px;
-  color: #5a616b;
+  color: var(--oc-gray-7, #5a616b);
 }
 
 .ea-card-assignee {
@@ -272,19 +298,19 @@
   margin-left: auto;
   padding: 0 6px;
   border-radius: 9px;
-  background: #eef1f5;
+  background: var(--oc-gray-1, #eef1f5);
   font-size: 10px;
   font-weight: 600;
   white-space: nowrap;
 }
 
-.ea-card-story-points { background: #e5ecfb; color: #2f5aa8; }
-.ea-card-done { background: #e8f5e8; color: #2f7a2f; }
+.ea-card-story-points { background: color-mix(in srgb, #3d7ec4 16%, var(--oc-white, #fff)); color: var(--oc-blue-9, #2f5aa8); }
+.ea-card-done { background: color-mix(in srgb, #4fa35d 14%, var(--oc-white, #fff)); color: var(--oc-green-9, #2f7a2f); }
 .ea-card-story-points ~ .ea-card-done,
 .ea-card-hours ~ .ea-card-done { margin-left: 0; }
 
-.ea-card-fields { margin: 5px 0 0; padding-top: 4px; border-top: 1px solid #f0f1f3; font-size: 11px; }
-.ea-card-fields dt { float: left; clear: left; margin-right: 4px; color: #858c95; }
+.ea-card-fields { margin: 5px 0 0; padding-top: 4px; border-top: 1px solid var(--oc-gray-1, #f0f1f3); font-size: 11px; }
+.ea-card-fields dt { float: left; clear: left; margin-right: 4px; color: var(--oc-gray-6, #858c95); }
 .ea-card-fields dt:after { content: ':'; }
 .ea-card-fields dd { margin: 0 0 1px; }
 
@@ -296,9 +322,10 @@
 /* --- Card colour ------------------------------------------------------
  * A coloured card carries its colour inline as two custom properties: the
  * accent for its left border, and a pale tint of it for its background. The
- * server computes the tint, and keeps it light whatever colour was picked, so
- * the card's dark text stays readable. One rule for every colour — the colour
- * itself is data, not a class name.
+ * server computes the tint as the colour mixed into white, light whatever
+ * colour was picked; the end of this file mixes it into the theme's surface
+ * instead, so the theme's text stays readable on a dark theme too. One rule
+ * for every colour — the colour itself is data, not a class name.
  */
 .ea-card.ea-colored {
   border-left-color: var(--ea-accent);
@@ -364,7 +391,7 @@
 .ea-sidebar-nav { list-style: none; padding-left: 0; margin: 0 0 10px; }
 .ea-sidebar-nav li { margin: 2px 0; }
 .ea-sidebar-nav a.selected { font-weight: bold; }
-.ea-sidebar-nav a.ea-sprint-closed { color: #8a919b; }
+.ea-sidebar-nav a.ea-sprint-closed { color: var(--oc-gray-6, #8a919b); }
 .ea-sprint-badge {
   display: inline-block;
   margin-inline-start: 4px;
@@ -410,10 +437,10 @@
 .ea-swimlane-title th {
   text-align: left;
   padding: 6px 10px;
-  border: 1px solid #d3d9e0;
+  border: 1px solid var(--oc-gray-4, #d3d9e0);
   border-left-width: 5px;
   border-radius: 4px 4px 0 0;
-  background: #f0f2f5;
+  background: var(--oc-gray-1, #f0f2f5);
   font-weight: 600;
 }
 
@@ -434,18 +461,18 @@
   margin-left: 4px;
   padding: 0 6px;
   border-radius: 9px;
-  background: #fff;
-  border: 1px solid #cdd4dc;
+  background: var(--oc-white, #fff);
+  border: 1px solid var(--oc-gray-4, #cdd4dc);
   font-size: 0.82em;
   text-align: center;
 }
 
-.ea-swimlane-points { background: #e5ecfb; color: #2f5aa8; border-color: #c3d3f0; }
+.ea-swimlane-points { background: color-mix(in srgb, #3d7ec4 16%, var(--oc-white, #fff)); color: var(--oc-blue-9, #2f5aa8); border-color: color-mix(in srgb, #3d7ec4 33%, var(--oc-white, #fff)); }
 /* inline-block above would otherwise override the attribute. */
 .ea-swimlane-points[hidden] { display: none; }
 
 /* Separate one lane from the next. */
-.ea-swimlane td { border-bottom: 2px solid #e3e7ec; padding-bottom: 10px; }
+.ea-swimlane td { border-bottom: 2px solid var(--oc-gray-3, #e3e7ec); padding-bottom: 10px; }
 
 /* Per-lane accent. Only the band is tinted — tinting the cells as well would
  * fight with the card colours. */
@@ -457,8 +484,8 @@
 .ea-card-description {
   margin: 4px 0 0;
   padding-top: 4px;
-  border-top: 1px solid #f0f1f3;
-  color: #5a616b;
+  border-top: 1px solid var(--oc-gray-1, #f0f1f3);
+  color: var(--oc-gray-7, #5a616b);
   font-size: 11px;
   line-height: 1.4;
 }
@@ -479,9 +506,9 @@
 .ea-options-panel h4 {
   margin: 0 0 6px;
   padding-bottom: 3px;
-  border-bottom: 1px solid #e3e7ec;
+  border-bottom: 1px solid var(--oc-gray-3, #e3e7ec);
   font-size: 0.92em;
-  color: #444;
+  color: var(--oc-gray-7, #444);
 }
 
 .ea-options-row {
@@ -491,7 +518,7 @@
   margin: 0 0 5px;
 }
 
-.ea-options-row label { flex: 0 0 44%; color: #555; }
+.ea-options-row label { flex: 0 0 44%; color: var(--oc-gray-7, #555); }
 .ea-options-row select { max-width: 100%; }
 
 /* Card fields: a dense checkbox grid. Order matters far less on a card than in
@@ -537,7 +564,7 @@
 
 .ea-status-grid-head {
   font-size: 0.8em;
-  color: #858c95;
+  color: var(--oc-gray-6, #858c95);
   text-transform: uppercase;
   letter-spacing: 0.03em;
 }
@@ -553,10 +580,10 @@
   text-overflow: ellipsis;
 }
 
-.ea-status-name.ea-status-closed { color: #858c95; font-style: italic; }
+.ea-status-name.ea-status-closed { color: var(--oc-gray-6, #858c95); font-style: italic; }
 .ea-wip-input { width: 100%; box-sizing: border-box; padding: 1px 3px; }
 
-.ea-hint { color: #858c95; margin: 0 0 6px; font-size: 0.85em; }
+.ea-hint { color: var(--oc-gray-6, #858c95); margin: 0 0 6px; font-size: 0.85em; }
 
 /* --- Backlog planner ----------------------------------------------------- */
 
@@ -572,22 +599,22 @@
   flex: 0 0 300px;
   min-width: 300px;
   box-sizing: border-box;
-  border: 1px solid #d3d9e0;
+  border: 1px solid var(--oc-gray-4, #d3d9e0);
   border-radius: 5px;
-  background: #fbfcfd;
+  background: var(--oc-gray-0, #fbfcfd);
   overflow: hidden;
 }
 
 /* The unplanned column is the source, not a target you plan into — dashed to
  * say so. */
-.ea-backlog-lane.ea-backlog-source { border-style: dashed; background: #fff; }
+.ea-backlog-lane.ea-backlog-source { border-style: dashed; background: var(--oc-white, #fff); }
 
 .ea-backlog-lane-header {
   margin: 0;
   padding: 7px 10px;
-  border-bottom: 1px solid #e3e7ec;
-  border-left: 4px solid #b9bec6;
-  background: #f2f4f7;
+  border-bottom: 1px solid var(--oc-gray-3, #e3e7ec);
+  border-left: 4px solid var(--oc-gray-5, #b9bec6);
+  background: var(--oc-gray-1, #f2f4f7);
   font-size: 1em;
   line-height: 1.3;
 }
@@ -611,7 +638,7 @@
   margin-top: 2px;
   font-size: 0.78em;
   font-weight: normal;
-  color: #7a828c;
+  color: var(--oc-gray-6, #7a828c);
 }
 
 /* A sprint's description, when the planner's options show it. Line breaks
@@ -621,7 +648,7 @@
   margin-top: 4px;
   font-size: 0.82em;
   font-weight: normal;
-  color: #5a616b;
+  color: var(--oc-gray-7, #5a616b);
   white-space: pre-line;
   overflow-wrap: anywhere;
 }
@@ -631,11 +658,11 @@
   padding: 0 5px;
   border-radius: 8px;
   font-size: 0.92em;
-  background: #e6e9ee;
-  color: #5a616b;
+  background: var(--oc-gray-2, #e6e9ee);
+  color: var(--oc-gray-7, #5a616b);
 }
-.ea-backlog-status.ea-sprint-active { background: #dff0df; color: #2f7a2f; }
-.ea-backlog-status.ea-sprint-closed { background: #eceef1; color: #8a919b; }
+.ea-backlog-status.ea-sprint-active { background: color-mix(in srgb, #4fa35d 19%, var(--oc-white, #fff)); color: var(--oc-green-9, #2f7a2f); }
+.ea-backlog-status.ea-sprint-closed { background: var(--oc-gray-2, #eceef1); color: var(--oc-gray-6, #8a919b); }
 
 .ea-backlog-lane-totals { white-space: nowrap; font-weight: normal; }
 
@@ -645,12 +672,12 @@
   margin-left: 4px;
   padding: 0 6px;
   border-radius: 9px;
-  background: #fff;
-  border: 1px solid #cdd4dc;
+  background: var(--oc-white, #fff);
+  border: 1px solid var(--oc-gray-4, #cdd4dc);
   font-size: 0.78em;
   text-align: center;
 }
-.ea-lane-points { background: #e5ecfb; color: #2f5aa8; border-color: #c3d3f0; }
+.ea-lane-points { background: color-mix(in srgb, #3d7ec4 16%, var(--oc-white, #fff)); color: var(--oc-blue-9, #2f5aa8); border-color: color-mix(in srgb, #3d7ec4 33%, var(--oc-white, #fff)); }
 
 /* Lanes scroll internally so a 500-card backlog does not make the page
  * itself thousands of pixels tall. */
@@ -667,15 +694,15 @@
   overflow-y: auto;
 }
 
-.ea-backlog-drop.ea-cell-hover { background: #e8f0fb; box-shadow: inset 0 0 0 2px #9dbde8; }
+.ea-backlog-drop.ea-cell-hover { background: color-mix(in srgb, #3d7ec4 13%, var(--oc-white, #fff)); box-shadow: inset 0 0 0 2px #9dbde8; }
 
 .ea-backlog-empty-hint {
   margin: 0;
   padding: 14px 6px;
   text-align: center;
-  color: #9aa1aa;
+  color: var(--oc-gray-6, #9aa1aa);
   font-size: 0.85em;
-  border: 1px dashed #dfe3e8;
+  border: 1px dashed var(--oc-gray-3, #dfe3e8);
   border-radius: 4px;
 }
 
@@ -683,7 +710,7 @@
 .ea-backlog-switch {
   display: inline-flex;
   margin-bottom: 10px;
-  border: 1px solid #cdd4dc;
+  border: 1px solid var(--oc-gray-4, #cdd4dc);
   border-radius: 5px;
   overflow: hidden;
 }
@@ -691,22 +718,22 @@
 .ea-backlog-switch a {
   padding: 4px 14px;
   font-size: 0.92em;
-  color: #4a5058;
+  color: var(--oc-gray-7, #4a5058);
   text-decoration: none;
-  background: #f5f7f9;
-  border-right: 1px solid #cdd4dc;
+  background: var(--oc-gray-0, #f5f7f9);
+  border-right: 1px solid var(--oc-gray-4, #cdd4dc);
 }
 .ea-backlog-switch a:last-child { border-right: none; }
-.ea-backlog-switch a:hover { background: #e9edf2; }
+.ea-backlog-switch a:hover { background: var(--oc-gray-2, #e9edf2); }
 .ea-backlog-switch a.selected { background: #3d7ec4; color: #fff; font-weight: 600; }
 
 .ea-backlog-empty {
   flex: 0 0 280px;
   padding: 14px;
-  border: 1px dashed #cdd4dc;
+  border: 1px dashed var(--oc-gray-4, #cdd4dc);
   border-radius: 5px;
-  color: #7a828c;
-  background: #fff;
+  color: var(--oc-gray-6, #7a828c);
+  background: var(--oc-white, #fff);
 }
 
 /* The lane carries the same accent class as a board swimlane, so a sprint
@@ -736,13 +763,13 @@
   overflow-y: auto;
   box-sizing: border-box;
   padding: 6px;
-  border: 1px solid #d3d9e0;
+  border: 1px solid var(--oc-gray-4, #d3d9e0);
   border-radius: 5px;
-  background: #fbfcfd;
+  background: var(--oc-gray-0, #fbfcfd);
 }
 .ea-epic-panel-title { margin: 2px 6px 6px; font-size: 1em; }
 .ea-epic-panel-list { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
-.ea-epic-panel-epics { margin-top: 6px; padding-top: 6px; border-top: 1px solid #e3e7ec; }
+.ea-epic-panel-epics { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--oc-gray-3, #e3e7ec); }
 
 .ea-epic-panel-item {
   display: grid;
@@ -755,8 +782,8 @@
   color: inherit;
   text-decoration: none;
 }
-.ea-epic-panel-item:hover { background: #eef2f6; text-decoration: none; }
-.ea-epic-panel-item[aria-current="true"] { background: #e2edf9; border-color: #3d7ec4; }
+.ea-epic-panel-item:hover { background: var(--oc-gray-1, #eef2f6); text-decoration: none; }
+.ea-epic-panel-item[aria-current="true"] { background: color-mix(in srgb, #3d7ec4 16%, var(--oc-white, #fff)); border-color: #3d7ec4; }
 .ea-epic-panel-swatch {
   width: 10px;
   height: 10px;
@@ -764,7 +791,7 @@
   border-radius: 3px;
   background: var(--ea-accent, #b9bec6);
 }
-.ea-epic-panel-none .ea-epic-panel-swatch { background: transparent; border: 2px dashed #9aa3ad; }
+.ea-epic-panel-none .ea-epic-panel-swatch { background: transparent; border: 2px dashed var(--oc-gray-5, #9aa3ad); }
 .ea-epic-panel-name {
   display: -webkit-box;
   overflow: hidden;
@@ -777,7 +804,7 @@
 
 /* While a card is dragged: the entries that take it. */
 .ea-epic-panel-active [data-epic-drop] { outline: 1px dashed #9dbde8; outline-offset: -1px; }
-.ea-epic-panel-item.ea-epic-drop-hover { background: #e8f0fb; box-shadow: inset 0 0 0 2px #3d7ec4; }
+.ea-epic-panel-item.ea-epic-drop-hover { background: color-mix(in srgb, #3d7ec4 13%, var(--oc-white, #fff)); box-shadow: inset 0 0 0 2px #3d7ec4; }
 
 /* --- List layout -------------------------------------------------------------
  * The lanes one under another at full width, the sprints first and the
@@ -817,7 +844,7 @@
   color: inherit;
   cursor: pointer;
 }
-.ea-backlog-list .ea-lane-toggle:hover { background: #e3e7ec; }
+.ea-backlog-list .ea-lane-toggle:hover { background: var(--oc-gray-2, #e3e7ec); }
 .ea-backlog-list .ea-lane-toggle::before {
   content: "";
   width: 6px;
@@ -830,7 +857,7 @@
 .ea-backlog-list .ea-lane-folded .ea-lane-toggle::before { margin-top: 0; transform: rotate(-45deg); }
 .ea-backlog-list .ea-lane-folded .ea-backlog-drop { display: none; }
 .ea-backlog-list .ea-lane-folded .ea-backlog-lane-header { border-bottom: 0; }
-.ea-backlog-list .ea-lane-drop-hover .ea-backlog-lane-header { background: #e8f0fb; box-shadow: inset 0 0 0 2px #9dbde8; }
+.ea-backlog-list .ea-lane-drop-hover .ea-backlog-lane-header { background: color-mix(in srgb, #3d7ec4 13%, var(--oc-white, #fff)); box-shadow: inset 0 0 0 2px #9dbde8; }
 
 .ea-backlog-list .ea-backlog-card {
   display: flex;
@@ -873,7 +900,7 @@
   margin-left: 10px;
   font-size: 0.8em;
   font-weight: normal;
-  color: #555;
+  color: var(--oc-gray-7, #555);
   vertical-align: middle;
 }
 .ea-epic-progress-bar {
@@ -882,7 +909,7 @@
   width: 80px;
   height: 6px;
   border-radius: 3px;
-  background: #e3e5e8;
+  background: var(--oc-gray-3, #e3e5e8);
   overflow: hidden;
 }
 .ea-epic-progress-bar::after {
@@ -893,7 +920,7 @@
   background: var(--ea-accent, #4f9d69);
 }
 .expert-agile-epic-progress .ea-epic-progress { margin-left: 0; }
-.expert-agile-epic-progress-detail { margin-left: 8px; color: #777; }
+.expert-agile-epic-progress-detail { margin-left: 8px; color: var(--oc-gray-6, #777); }
 .expert-agile-epic-progress .expert-agile-epic-new-issue { margin-left: 14px; white-space: nowrap; }
 
 /* --- Place in the tree -------------------------------------------------
@@ -906,7 +933,7 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.ea-card-story a { color: #6b727c; text-decoration: none; }
+.ea-card-story a { color: var(--oc-gray-7, #6b727c); text-decoration: none; }
 .ea-card-story a:hover { text-decoration: underline; }
 
 .ea-card-subtasks { margin-top: 5px; font-size: 0.85em; }
@@ -915,7 +942,7 @@
   align-items: center;
   gap: 6px;
   cursor: pointer;
-  color: #555;
+  color: var(--oc-gray-7, #555);
   list-style-position: inside;
 }
 .ea-card-subtasks ul { margin: 4px 0 0; padding-left: 4px; list-style: none; }
@@ -929,13 +956,13 @@
 }
 .ea-subtask a { color: inherit; text-decoration: none; overflow: hidden; text-overflow: ellipsis; }
 .ea-subtask a:hover { text-decoration: underline; }
-.ea-subtask-closed a { color: #8a8f98; text-decoration: line-through; }
+.ea-subtask-closed a { color: var(--oc-gray-6, #8a8f98); text-decoration: line-through; }
 .ea-subtask-dot {
   flex: none;
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #c3c7cd;
+  background: var(--oc-gray-4, #c3c7cd);
 }
 .ea-subtask-closed .ea-subtask-dot { background: #4f9d69; }
 
@@ -946,7 +973,7 @@
   width: 44px;
   height: 5px;
   border-radius: 3px;
-  background: #e3e5e8;
+  background: var(--oc-gray-3, #e3e5e8);
   overflow: hidden;
   vertical-align: middle;
 }
@@ -961,10 +988,10 @@
 /* --- Epic overview page ---------------------------------------------- */
 .ea-epic-block {
   margin: 0 0 14px;
-  border: 1px solid #dfe2e6;
+  border: 1px solid var(--oc-gray-3, #dfe2e6);
   border-left: 4px solid var(--ea-accent, #8a8f98);
   border-radius: 4px;
-  background: #fff;
+  background: var(--oc-white, #fff);
 }
 .ea-epic-block.ea-epic-closed { opacity: 0.7; }
 .ea-epic-summary {
@@ -973,7 +1000,7 @@
   align-items: center;
   gap: 10px;
   padding: 8px 12px;
-  background: var(--ea-tint, #f6f7f8);
+  background: var(--ea-tint, var(--oc-gray-0, #f6f7f8));
   cursor: pointer;
 }
 .ea-epic-title { font-weight: 600; font-size: 1.05em; }
@@ -981,13 +1008,13 @@
 .ea-epic-status {
   padding: 1px 6px;
   border-radius: 3px;
-  background: #fff;
+  background: var(--oc-white, #fff);
   font-size: 0.85em;
-  color: #555;
+  color: var(--oc-gray-7, #555);
 }
 .ea-epic-summary .ea-epic-progress { margin-left: 0; }
-.ea-epic-counts { font-size: 0.85em; color: #777; }
-.ea-epic-empty { margin: 8px 12px; color: #888; }
+.ea-epic-counts { font-size: 0.85em; color: var(--oc-gray-6, #777); }
+.ea-epic-empty { margin: 8px 12px; color: var(--oc-gray-6, #888); }
 table.ea-epic-rows { margin: 0; border: 0; }
 table.ea-epic-rows td.subject { text-align: left; }
 table.ea-epic-rows .ea-row-ref { margin-right: 4px; font-size: 0.9em; }
@@ -996,10 +1023,10 @@ table.ea-epic-rows .ea-row-ref { margin-right: 4px; font-size: 0.9em; }
 .ea-epic-row.ea-depth-3 td.subject { padding-left: 68px; }
 .ea-epic-row.ea-depth-1 td.subject::before,
 .ea-epic-row.ea-depth-2 td.subject::before,
-.ea-epic-row.ea-depth-3 td.subject::before { content: "↳ "; color: #a0a5ad; }
-.ea-epic-row.ea-row-closed td { color: #8a8f98; }
+.ea-epic-row.ea-depth-3 td.subject::before { content: "↳ "; color: var(--oc-gray-5, #a0a5ad); }
+.ea-epic-row.ea-row-closed td { color: var(--oc-gray-6, #8a8f98); }
 .ea-epic-row.ea-row-closed td.subject a { text-decoration: line-through; }
-td.ea-row-subtasks { white-space: nowrap; font-size: 0.9em; color: #555; }
+td.ea-row-subtasks { white-space: nowrap; font-size: 0.9em; color: var(--oc-gray-7, #555); }
 
 /* --- Completing a sprint ---------------------------------------------- */
 .ea-backlog-lane-complete {
@@ -1009,7 +1036,31 @@ td.ea-row-subtasks { white-space: nowrap; font-size: 0.9em; color: #555; }
   white-space: nowrap;
 }
 .ea-sprint-complete-issues { margin: 6px 0 0; padding-left: 18px; }
-.ea-sprint-complete-status { color: #777; font-size: 0.9em; }
+.ea-sprint-complete-status { color: var(--oc-gray-6, #777); font-size: 0.9em; }
 .ea-sprint-complete-new { margin: 0 0 6px 24px; }
 .ea-sprint-complete-new p { padding-left: 140px; }
 .ea-sprint-complete-new label { width: 130px; margin-left: -140px; }
+
+/* --- Colour tints on the theme's surface --------------------------------
+ * A coloured card, an epic badge, a coloured swimlane band and an epic's
+ * summary carry their colour inline as --ea-accent, with --ea-tint, the
+ * colour mixed into white, for the rules above. Where the browser can mix
+ * colours, the colour is mixed into the theme's surface instead: the same
+ * pale tint on a light theme, a dark one on a dark theme, so the theme's own
+ * text stays readable either way. The shares repeat ExpertAgileColor's
+ * CARD_TINT (7%) and LANE_TINT (9%), which give exactly --ea-tint on white.
+ * Last in the file so each rule outranks the one it replaces. */
+@supports (background: color-mix(in srgb, red 50%, white)) {
+  .ea-card.ea-colored {
+    background: color-mix(in srgb, var(--ea-accent) 7%, var(--oc-white, #fff));
+  }
+  .ea-card-epic {
+    background: color-mix(in srgb, var(--ea-accent, #8a8f98) 9%, var(--oc-white, #fff));
+  }
+  .ea-swimlane-title.ea-lane-colored th {
+    background: color-mix(in srgb, var(--ea-accent) 9%, var(--oc-white, #fff));
+  }
+  .ea-epic-summary {
+    background: color-mix(in srgb, var(--ea-accent, #8a8f98) 9%, var(--oc-white, #fff));
+  }
+}

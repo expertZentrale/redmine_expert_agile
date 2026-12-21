@@ -336,14 +336,22 @@ einer Farbe am einzelnen Ticket. Die Zuordnung wird zentral verwaltet.
 
 Gewaehlt wird jede Farbe mit einem [Coloris](https://coloris.js.org/)-Farbwaehler: Farbflaeche,
 Farbton-Regler und Hex-Feld, dazu die 18 Palettentoene des Plugins als Farbfelder. Jede Farbe ist
-moeglich. Eine Karte zeigt sie als linken Rand und als blassen Farbton im Hintergrund; dieser
-bleibt bei jeder Wahl hell genug, dass der Kartentext lesbar bleibt. Was keine eigene Farbe hat
-(Bearbeiter sowie noch nicht eingefaerbte Tracker oder Status), bekommt weiterhin einen festen
-Palettenton.
+moeglich. Eine Karte zeigt sie als linken Rand und als schwachen Farbton im Hintergrund, der den
+Kartentext bei jeder Wahl lesbar laesst: blass bei einem hellen Theme, dunkel bei einem dunklen.
+Was keine eigene Farbe hat (Bearbeiter sowie noch nicht eingefaerbte Tracker oder Status), bekommt
+weiterhin einen festen Palettenton.
 
 ![Verwaltungsseite fuer Kartenfarben, Reiter Status: jeder Status neben einem Hex-Feld mit seiner
 Farbe, der Farbwaehler geoeffnet bei In Arbeit — Farbflaeche, Farbton-Regler, Hex-Wert und
 achtzehn Palettenfarben](docs/screenshots/de/09-card-colors.png)
+
+**Dunkle Themes.** Ab Redmine 7 nehmen Board, Backlog-Planer und Epic-Seiten ihre Farben aus den
+Open-Color-Variablen von Redmine (`--oc-white`, `--oc-gray-0` … `--oc-gray-9`), wie Redmines
+eigene Seiten. Ein Theme, das sie fuer ein dunkles Aussehen oder einen Dunkelmodus umdefiniert,
+bekommt damit auch ein dunkles Board. Ein Theme, das Redmines Seiten nur ueber Selektoren umfaerbt,
+ohne diese Variablen, laesst das Board hell, mit dunkler Schrift, damit es lesbar bleibt. Redmine 5.x
+und 6.x haben solche Variablen nicht; dort behaelt das Board seine eigenen hellen Farben und dunkle
+Schrift.
 
 ### Konfiguration
 
