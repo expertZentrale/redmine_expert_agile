@@ -1,0 +1,11 @@
+h3. redmine_expert_agile 0.15.1 — 2026-12-21
+
+The board follows dark themes.
+
+h4. Fixed
+
+* *The board follows dark themes.* Under a dark theme on Redmine 7 the board, the backlog planner and the epic pages stayed white, and column names and epic badges were drawn in the theme's light text on light headers. Their surfaces, text and borders now take Redmine's own Open Color variables (@--oc-white@, @--oc-gray-*@), which dark themes redefine, and coloured cards, swimlanes, drop targets and WIP warnings mix their tint into the theme's surface. A light theme looks as before. A theme that restyles Redmine by selector alone, without those variables, still gets a light board, now with readable text. Redmine 5.x and 6.x have no such variables and keep the previous colours.
+
+h4. Upgrade notes
+
+No migrations, no new settings and no new permissions. Replace the plugin directory and restart.
